@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Pregnancy Checklist — Dipti &amp; Pankaj</title>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --soft:#f9fafb; --accent:#0e7490; --warn:#b91c1c; --warn-bg:#fef2f2; }
+  * { box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); margin:0; background:#fff; line-height:1.55; }
+  header { background:linear-gradient(135deg,#0e7490,#155e75); color:#fff; padding:28px 20px 22px; }
+  header h1 { margin:0 0 6px; font-size:26px; line-height:1.25; }
+  header p { margin:4px 0; opacity:.95; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 20px 48px; }
+  .progress { position:sticky; top:0; background:#fff; padding:12px 0 8px; border-bottom:1px solid var(--line); z-index:5; }
+  .bar { height:10px; background:var(--line); border-radius:6px; overflow:hidden; }
+  .bar > div { height:100%; background:var(--accent); width:0%; transition:width .3s; }
+  .progress small { color:var(--muted); }
+  section { margin-top:28px; }
+  h2 { font-size:20px; margin:0 0 4px; padding-bottom:6px; border-bottom:2px solid var(--accent); }
+  section > p.sub { color:var(--muted); margin:6px 0 12px; font-size:14px; }
+  label.item { display:flex; gap:10px; align-items:flex-start; padding:9px 10px; border:1px solid var(--line); border-radius:10px; margin:8px 0; background:#fff; cursor:pointer; }
+  label.item:hover { background:var(--soft); }
+  label.item input { margin-top:3px; width:18px; height:18px; accent-color:var(--accent); flex:none; }
+  label.item.done span.txt { text-decoration:line-through; color:var(--muted); }
+  .txt b { display:block; font-size:15px; }
+  .txt small { color:var(--muted); font-size:13px; }
+  .warn { background:var(--warn-bg); border:1px solid #fecaca; border-radius:12px; padding:14px 16px; }
+  .warn h2 { border-bottom-color:var(--warn); }
+  .warn li { margin:6px 0; }
+  .note { background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:14px; color:var(--muted); }
+  footer { margin-top:36px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); padding-top:14px; }
+  .actions { margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; }
+  .actions button { padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:#fff; font-size:14px; cursor:pointer; }
+  .actions button:hover { background:var(--soft); }
+  @media print {
+    .progress, .actions { display:none; }
+    header { background:#fff; color:var(--ink); padding:0 0 10px; }
+    label.item { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="padding-bottom:0">
+    <h1>Our Pregnancy Checklist</h1>
+    <p><strong>Dipti &amp; Pankaj</strong> &nbsp;·&nbsp; Due date: <strong>April 9, 2027</strong></p>
+    <p>Today: November 25, 2026 — about 21 weeks &nbsp;·&nbsp; Doctor: Dr. Suresh R. Nayak</p>
+    <p style="font-size:14px">Tick things off as they get done — your checkmarks are saved in this browser.</p>
+  </div>
+</header>
+<div class="wrap">
+  <div class="progress">
+    <div class="bar"><div id="fill"></div></div>
+    <small id="count">0 of 0 done</small>
+    <div class="actions">
+      <button onclick="resetAll()">Clear all checkmarks</button>
+      <button onclick="window.print()">Print</button>
+    </div>
+  </div>
+
+  <section>
+    <h2>Right now — this week (Nov 25 – Dec 1, ~21 weeks)</h2>
+    <p class="sub">Do these first. The headache call and the blood draw are the time-sensitive ones.</p>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Call Dr. Nayak about the mild headache</b><small>Dipti has had a mild headache for 2 days. Call the office today and describe it — they know her history and may want to check her blood pressure. Office: (408) 279-3692.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>MSAFP blood draw — around Friday, Nov 27</b><small>Second-trimester blood screening (AFP / neural-tube check). The doctor said to do it in about a week's time from Nov 20, so around Nov 27 at 21 weeks. If the Santa Barbara trip goes ahead, ask the office whether the draw can move to Wed Nov 25 (before leaving) or Mon Nov 30 (after returning) — the office decides.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Decide the Santa Barbara trip (Thu–Sat, Nov 26–28)</b><small>Forecast is sunny, 77–79°F, no rain. Nothing is booked. The trip hinges on the blood-draw timing above, and the drive is about 280 miles / 4¼ hours — plan a comfortable stop.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Check myHealth Online</b><small>Two items arrived Nov 20 from Santa Clara County Health System: a new message and a document to sign. Sign in to the portal to read and sign them.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Check the updated Tesla declarations page</b><small>Policy was updated Nov 24, effective Nov 25. Open the Tesla app and confirm what changed — re-rate, Good Driver Discount, garaging address, higher-limits quote.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>FTB payment — goes out today, Nov 25</b><small>$204.01 via FTB Web Pay from Wells Fargo checking. No action needed.</small></span></label>
+  </section>
+
+  <section>
+    <h2>Every day &amp; every week</h2>
+    <p class="sub">The steady habits that run through the whole pregnancy.</p>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Low-dose aspirin — 2 tabs daily</b><small>81 mg tablets, two a day, as Dr. Nayak wrote on the handout. Preventive, because of two moderate risk factors (first child; 35 or older when the baby is born). Never start, stop, or change it without asking the doctor.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Prenatal vitamins, as advised by the doctor</b><small>Take only what Dr. Nayak has advised.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Fluids, regular meals, and rest</b><small>Helps with headaches, leg aches, and energy. Keep a water bottle nearby and don't skip meals.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Short walks and calf stretches</b><small>Gentle movement and stretching before bed help with the leg aches. Feet up when resting.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Track weight gain at each visit</b><small>About 2 kg gained so far at around 20 weeks. The trend and the baby's growth matter more than any single number — mention it at the visit if it isn't raised.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Notice the baby's movements as they become regular</b><small>From around 28 weeks, ask Dr. Nayak about counting kicks and what pattern to expect.</small></span></label>
+  </section>
+
+  <section>
+    <h2>December (22–26 weeks)</h2>
+    <p class="sub">Dec 4 — 22 weeks · Dec 18 — 24 weeks · Dec 25 — 25 weeks (Christmas Day)</p>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Return the library book by Dec 15</b><small>“What to Expect When You're Expecting” — borrowed Nov 24 from Milpitas Library, due back Dec 15.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Decide how to tell friends about the pregnancy</b><small>At Christmas Dipti will be 25 weeks — right in the window when the bump usually shows. Consider telling the closest circle earlier, once the scan results are in, or keep Christmas as the moment.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Glucose screening — confirm the date</b><small>Usually done around 24–28 weeks. Ask Dr. Nayak's office when it is scheduled.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Flu shot, if not yet done</b><small>Ask at the next visit — flu season is under way.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Start the pediatrician search</b><small>Ask friends for recommendations and check who is taking new patients near Milpitas.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Start nursery planning</b><small>Crib, changing area, and the basics — a short list is enough for now.</small></span></label>
+  </section>
+
+  <section>
+    <h2>January (27–31 weeks)</h2>
+    <p class="sub">Jan 1 — 26 weeks · Jan 15 — 28 weeks · Jan 29 — 30 weeks</p>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Placenta recheck ultrasound — confirm the date</b><small>At the 20-week scan the placenta was lying on top of the cervix (placenta previa). It usually moves up as the uterus grows — about 9 in 10 resolve — and the recheck is typically around 28–32 weeks (mid-January to mid-February). Ask the office when it is booked, and note the exact term from the report (complete / partial / marginal / low-lying).</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Baby's kidney follow-up — confirm the timing</b><small>The other thing flagged at the anatomy scan. Ask when it will be rechecked and what the report says.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Tdap vaccine — confirm with the doctor</b><small>Usually given around 27–36 weeks. Ask at the visit.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Book childbirth and breastfeeding classes</b><small>Hospital or community classes — book early, they fill up.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Car seat — research and buy</b><small>Infant car seat that fits the Model Y. Check installation help locally if needed.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Start the birth plan</b><small>Hospital, who will be there, and preferences to discuss with Dr. Nayak.</small></span></label>
+  </section>
+
+  <section>
+    <h2>February (32–35 weeks)</h2>
+    <p class="sub">Feb 12 — 32 weeks · Feb 26 — 34 weeks</p>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Install the car seat and practice</b><small>Installed in the car well before the due date — not a last-week job.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Choose the pediatrician</b><small>Settled and noted down, with the office number saved in both phones.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Hospital pre-registration and tour, if offered</b><small>Confirm which hospital, the entrance to use, and where to park.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Start the hospital bag list</b><small>Clothes, toiletries, phone charger, insurance card, ID, snacks. Pack the non-perishables early.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Plan leave and cover at work</b><small>Pankaj: sort Intuit leave and hand over the funnel work. Dipti: confirm her leave dates.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Line up help for the first weeks</b><small>Who can come, cook, or cover nights — agree it now, not in the moment.</small></span></label>
+  </section>
+
+  <section>
+    <h2>March (36–39 weeks)</h2>
+    <p class="sub">Mar 12 — 36 weeks · Mar 19 — 37 weeks · Mar 26 — 38 weeks · Apr 2 — 39 weeks</p>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Group B strep test — confirm the date</b><small>Usually done around 36–37 weeks. Ask the office when it is scheduled.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Weekly appointments from about 36 weeks</b><small>Visits get more frequent now — keep every one.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Birth plan finalized with Dr. Nayak</b><small>Talk through it at a visit, including what happens if the placenta is still low.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Hospital bag packed and in the car</b><small>Plus the car seat installed, phone charger packed, and the hospital route driven once.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>House ready: basics stocked, laundry done</b><small>Diapers, wipes, and a few days of food in the house before the due date.</small></span></label>
+  </section>
+
+  <section>
+    <h2>Due date week — April 9, 2027 (40 weeks)</h2>
+    <p class="sub">The baby is due Friday, April 9, 2027. First babies often arrive a little before or after — the plan below is for any day in this window.</p>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Know when to go to the hospital</b><small>Regular contractions, water breaking, or leaking fluid — call Dr. Nayak or the hospital first if unsure. With placenta previa, any vaginal bleeding means calling promptly, at any stage.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Phones charged, car fueled, bag by the door</b><small>The small things that matter at 3 a.m.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Someone to call, day or night</b><small>One person who knows the plan and can help or come over.</small></span></label>
+  </section>
+
+  <section class="warn">
+    <h2>Call the doctor promptly if…</h2>
+    <p class="sub">Don't wait for the next visit for any of these.</p>
+    <ul>
+      <li><b>Vaginal bleeding</b> — especially with placenta previa, at any stage.</li>
+      <li><b>Severe headache that won't go away, or a headache getting worse</b>; vision changes (blurring, spots, light sensitivity); pain in the upper belly; sudden swelling of the face or hands; much less urine than usual.</li>
+      <li><b>One-sided leg pain or swelling, redness, or warmth in one calf</b>; chest pain or breathlessness.</li>
+      <li><b>Regular contractions, leaking fluid, or water breaking.</b></li>
+      <li><b>Noticeably less fetal movement</b> once movements are regular (usually after about 28 weeks).</li>
+      <li><b>Fever, vomiting, or feeling suddenly much worse.</b></li>
+    </ul>
+    <p>Dr. Nayak's office: <b>(408) 279-3692</b> · myHealth Online help: <b>1-408-977-3524</b></p>
+  </section>
+
+  <section>
+    <h2>After the baby arrives — first weeks</h2>
+    <p class="sub">For the first few weeks at home.</p>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Pediatrician's first visit</b><small>Usually within a few days of coming home. Take the hospital discharge papers.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Dipti's postpartum checkup</b><small>Usually around 6 weeks after delivery — book it before leaving the hospital if possible.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Birth certificate and Social Security paperwork</b><small>Usually started at the hospital — check what is filed and what needs following up.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Add the baby to health insurance</b><small>Most plans need the baby added within 30 days of birth — don't let this slide.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Rest, feeding support, and asking for help</b><small>Sleep when the baby sleeps, accept help, and call the pediatrician or Dr. Nayak with anything that worries you — that is what they are there for.</small></span></label>
+  </section>
+
+  <section>
+    <h2>Pankaj's open items</h2>
+    <p class="sub">Not pregnancy, but on your plate — so nothing slips while you're focused on Dipti and the baby.</p>
+    <label class="item"><input type="checkbox"><span class="txt"><b>H-4 / H-4 EAD — watch for Sarayu's reply</b><small>Hardship reply sent to Rep. Khanna's office Nov 25. Tell attorney Kevin Vu Pham directly about the office's answer and the Feb 20, 2027 H-1B limit. The office will help once the case is two weeks outside normal processing times.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Chegg HR verification letter — still pending</b><small>Chegg said Nov 18 it is under evaluation and needs more time; the Nov 20 date has slipped. Nothing needed from you — flag it when the letter lands.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Tesla call outcome — record what changed</b><small>Called Nov 24. New premium, Good Driver Discount decision, garaging fix, higher-limits quote, agent name / case number.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Macy's goodwill letter — still unsent</b><small>Final letter ready; your choice — reopen the Citi secure-message sign-in, or send by postal mail.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Jio number reactivation — decide on the drafts</b><small>Appellate escalation email and the Twitter/X drafts are both waiting on your call.</small></span></label>
+    <label class="item"><input type="checkbox"><span class="txt"><b>Unsubscribe batch 2 — say the word</b><small>16 senders ready to go; just say “resubmit batch 2” and the approval will come up. UT Austin batch follows after.</small></span></label>
+  </section>
+
+  <section>
+    <h2>Key contacts</h2>
+    <div class="note">
+      <p><b>Dr. Suresh R. Nayak</b> (OB) — Suresh R. Nayak MD Inc., 200 Jose Figueres Ave, Ste 305, San Jose · <b>(408) 279-3692</b></p>
+      <p><b>myHealth Online</b> (Santa Clara County Health System) — <b>1-408-977-3524</b></p>
+      <p><b>Tesla Insurance</b> — 844-34-TESLA (Mon–Fri, 6 AM–3:30 PM PT)</p>
+      <p><b>Milpitas Library</b> — 160 N Main St, Milpitas</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Last updated: November 25, 2026. Week counts are from the April 9, 2027 due date. Screening and vaccine timings are the usual windows — confirm the actual dates with Dr. Nayak's office. This checklist is an organizer, not medical advice: when in doubt, call the doctor.</p>
+    <p>Kept by Pankaj &amp; Dipti · hosted on GitHub Pages</p>
+  </footer>
+</div>
+<script>
+  const boxes = Array.from(document.querySelectorAll('input[type=checkbox]'));
+  const saved = JSON.parse(localStorage.getItem('preg-checklist') || '[]');
+  boxes.forEach((b, i) => {
+    b.checked = !!saved[i];
+    b.closest('label').classList.toggle('done', b.checked);
+    b.addEventListener('change', () => {
+      b.closest('label').classList.toggle('done', b.checked);
+      localStorage.setItem('preg-checklist', JSON.stringify(boxes.map(x => x.checked ? 1 : 0)));
+      update();
+    });
+  });
+  function update() {
+    const done = boxes.filter(b => b.checked).length;
+    document.getElementById('fill').style.width = (boxes.length ? (done / boxes.length * 100) : 0) + '%';
+    document.getElementById('count').textContent = done + ' of ' + boxes.length + ' done';
+  }
+  function resetAll() {
+    if (!confirm('Clear all checkmarks?')) return;
+    boxes.forEach(b => { b.checked = false; b.closest('label').classList.remove('done'); });
+    localStorage.setItem('preg-checklist', '[]');
+    update();
+  }
+  update();
+</script>
+</body>
+</html>
