@@ -74,7 +74,7 @@ footer{padding:30px 0}.notice{font-size:13px;color:var(--soft);margin:16px 0}
 <header><canvas aria-hidden="true" id="wave"></canvas><div class="tag">5 Jan 2027 – 28 Feb 2028 &nbsp; / &nbsp; 5 hrs per week max</div><h1>Principal AI Scientist</h1><div id="focus" aria-live="polite"></div></header>
 <section class="stats" aria-live="polite"><div><span>Overall progress</span><b id="percent"></b></div><div><span>Research sessions</span><b id="count"></b></div><div><span>Labs completed</span><b id="labs"></b></div><div><span>Certification earned</span><b id="badges"></b></div></section>
 <nav id="nav"><button data-tab="daily" class="active">Schedule</button><button data-tab="credentials">Google certification</button><button data-tab="playbook">Playbook</button><button data-tab="projects">Lab briefs</button><button data-tab="career">Career & interviews</button><button data-tab="readme">Resources</button></nav>
-<div class="workspace"><aside><h2>Learning path</h2><div id="tracks"></div><p class="notice">Open a session or select Guide. Checking all three steps completes it automatically. 48 research weeks + 4 pauses, then 8 weeks for Google. February–April is flexible. Take a short session or pause whenever needed.</p></aside><div>
+<div class="workspace"><aside><h2>Learning path</h2><div id="tracks"></div><p class="notice">Open a session or select Guide. Checking all three steps completes it automatically. 48 research weeks + 4 pauses, then 8 weeks for Google. February–April is flexible. Take a short session or pause whenever needed.</p><section class="card" style="padding:14px"><strong>GitHub checks</strong><p id="ciStatus" role="status">Checking submissions…</p><button id="syncTests">Sync now</button> <a id="ciLink" href="https://github.com/pankajkishore/codex-reports/actions/workflows/research-sessions.yml" target="_blank" rel="noopener">View run ↗</a><p class="notice">Open a coding guide for its submission folder. Passing tests count automatically. Manual checks are saved separately in this browser.</p></section></aside><div>
 <section id="credentials" hidden></section><section id="daily"><div class="titlebar"><h2 id="planTitle"></h2><button id="allWeeks">All weeks</button></div><div class="tools"><input id="search" type="search" placeholder="Search topics or tasks" aria-label="Search roadmap"><select id="filter" aria-label="Filter roadmap tasks"><option value="all">All tasks</option><option value="open">Incomplete only</option><option value="done">Completed only</option></select></div><div id="weeks"></div></section><section id="document" class="card" hidden></section></div></div><footer>Personal research · Public, licensed or synthetic data only. Exclude employer materials.</footer></main><script>
 const data={"projects":"# Six labs and release criteria\nShip an artifact and decision memo for every lab. Publish public or synthetic artifacts only. Every release includes an executable quick start, pinned dependencies and data provenance, a test command, actual results or clearly labeled simulations, and a limitations section.\n\n## Lab 1 · Mini decoder and scaling memo | Weeks 1–9\nQuestion: Can we reproduce expected attention behavior and characterize a tiny decoder's validation-loss/compute trade-off?\nBuild: tokenizer, causal attention, decoder, trainer, checkpointing and learning curves. Rebuild the NumPy decoder and training loop in PyTorch. Compare outputs and gradients across implementations and two matched-budget settings. Keep the test split and random seeds fixed.\nAcceptance: full test pass, no future-token leakage, one batch overfits, checkpoint restores, and independent rerun reproduces a curve within a stated tolerance. Deliver code, unit test output, shape derivation and a two-page scaling memo.\n\n## Lab 2 · Post-training for verifiable reasoning | Weeks 10–20\nQuestion: Does a small adaptation improve exact outcomes on held-out task families rather than surface formatting?\nBuild: a synthetic dataset with canonical answers, a deterministic verifier, a base/few-shot baseline and a real GPU LoRA fine-tune on Qwen/Qwen2.5-0.5B-Instruct with Hugging Face Datasets, TRL and PEFT, plus a DPO comparison. Add a verifier-guided search alternative with matched inference budget where feasible.\nAcceptance: no train/test template overlap, clear malformed-output policy, a held-out scorecard with uncertainty, error slices for unit and format mistakes, and explicit compute costs. Record GPU type, runtime, memory, spend and adapter revision. CPU checks are preparation only. Keep the GPU milestone open until a real run completes.\n\n## Lab 3 · Tool-using subscription analyst | Weeks 21–28\nQuestion: On which question types does agent planning outperform deterministic templates?\nBuild: fixed SQL, fixed model workflow, typed metric glossary lookup, evidence-aware agent, and optional planner/executor ablation. Use an isolated read-only synthetic store with maximum calls, result rows, and timeouts.\nAcceptance: full trace on each development task, safe abstention on insufficient data, bounded exits after simulated timeouts, same inputs/limits for all three workflows, and clean demo with no private data or automatic external actions.\n\n## Lab 4 · Evaluation science and reliability | Weeks 29–36\nQuestion: Are the relative gains stable, evidence-backed and meaningful against the fixed baseline?\nBuild: 40 held-out tasks, 5 explicit slices, deterministic answer scores, a calibrated judge only for subjective fields, and a reproducible paired analysis.\nAcceptance: independent answer keys, immutable manifest and versioned scorer, complete denominator, paired uncertainty, calibrated judging report, and signed-off go/no-go memo. Release no system with a new severe-failure pattern just because average accuracy increased.\n\n## Lab 5 · Cost-aware serving and routing | Weeks 37–44\nQuestion: Can a simple router approach the stronger model's quality at lower cost under realistic budgets?\nBuild: fixed cheaper/stronger versions, a rule-based router, an offline replay harness, observability, and budget exhaustion behavior. Separate measured timings from mock or replay timings.\nAcceptance: report p50/p95, accuracy, major-error count, per-task cost and failure rate; tune only on development data; show one workload or slice where routing doesn't help. Make deployment a decision, not a requirement.\n\n## Lab 6 · Bounded research capstone | Weeks 45–52\nQuestion: Can a small, reproducible search improve a single agent decision without overfitting or degrading safety and cost?\nBuild: grid or elementary optimizer over a fixed prompt/tool-configuration space, versioned trial ledger, limits and a manually approved final comparison. Do not allow the optimizer to change its own scorer, access policy or experimental limits.\nAcceptance: show a matched-budget comparison, reproducible run, one replication, public artifact audit, and research report with uncertainty and limitations. Present a 5-minute demo and a 20-minute defense. If nothing improves, publish the negative result and why it matters.\n","career":"# Career and technical interviews\nTarget applied AI research, agent evaluation or agent reliability roles. This is a personal learning program, not a promotion promise. Use only public or synthetic artifacts.\n\n## Build principal-level evidence\nAt the end of each lab, write a decision memo: problem and stakes, alternatives, experiment design, evidence, risks, trade-off, decision and next step. Show how you used uncertainty to choose, not simply how many frameworks you tried. Keep a compact evidence index: one code link, plot, failure example and key decision per lab.\n\n## Self-assessment rubric (0–3 for each)\nMechanistic depth: derive, implement and test a model component. Experimental rigor: state an estimand, tune only on development data, estimate uncertainty and show negative results. System judgment: choose between a fixed workflow, single agent or several roles under measurable constraints. Reliability: design typed tools, honest abstention, traceability, and an offline release gate. Communication: present the practical decision and limits to both engineers and non-specialists.\n0 = absent; 1 = describe; 2 = implement and measure; 3 = independently reproduce and defend the result. Review every fourth week. Aim for evidence of 2 or higher across dimensions before using a project as a portfolio centerpiece.\n\n## Six practice rounds\n1. Whiteboard attention, masks, KV-cache memory and how you verified gradients.\n2. Compare SFT, LoRA, preference optimization and reward-based search. Explain what you would measure before spending on GPUs.\n3. Design an analyst with typed tools, bounded loops, evidence citations and no access to production data.\n4. Build an evaluation around paired tasks, severe failures, calibrated judgments and subgroup pitfalls. State how to stop leakage.\n5. Defend a serving/routing decision with latency, cost, quality and fallback. Show where a simpler method wins.\n6. Give a 20-minute capstone defense: 3 minutes problem, 5 methods, 5 evidence, 4 failures and limits, 3 decision and next steps.\n\n## Portfolio exit package\nOne flagship repo with clearly marked synthetic data, a clean README and a 5-minute demo. One research report with actual measured results, methodology and limitations. Three project bullets supported by evidence, using no internal examples or materials. One reusable architecture diagram and five interview stories from personal work: an ambiguous decision, a failed hypothesis, a reliability trade-off, a replication surprise, and a result that changed a decision.\n","readme":"# Setup & readings\nPin Python, Git, pytest, NumPy and PyTorch for Lab 1. Add Hugging Face Datasets, Transformers, TRL and PEFT for Lab 2. Check the [Qwen model card](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct), pin the revision and verify the Apache 2.0 license. Use a free or already available GPU if possible. Confirm any spend before running.\n\n## First session checklist\nCreate a virtual environment, capture Python/OS versions, initialize a personal repo with a .gitignore and dependency lockfile, and run pytest on a tiny numerical fixture. Keep secrets out of worktrees, libraries, commit history and benchmark outputs. Document CPU, hosted, replayed and simulated runs distinctly.\n```\npython -m venv .venv\nsource .venv/bin/activate\npython -m pip install numpy pytest\npython -m pytest -q\n```\nUse an expected failing test during setup to prove your test runner catches real failures. Prefer a single executable command for each lab's fast path.\n\n## Optional Stanford reading\n[CS224N](https://web.stanford.edu/class/cs224n/) first for NLP and attention, then [CS234](https://web.stanford.edu/class/cs234/) for reinforcement learning. [CS336](https://cs336.stanford.edu/) offers additional systems reading. Verify eligibility, cost and what credential is actually awarded before enrolling. Reading is outside the progress totals and can replace reading time within a session.\n## Tools and references\n[Hugging Face LLM course](https://huggingface.co/learn/llm-course/chapter1/1): tokenizers and model tooling. [Hugging Face Agents course](https://huggingface.co/learn/agents-course/unit0/introduction): action loops and tools. [Berkeley CS285](https://rail.eecs.berkeley.edu/deeprlcourse/): reward objectives, policy gradients and constraints. [Inspect](https://inspect.aisi.org.uk/): reproducible evaluation design. [OpenTelemetry GenAI conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/): instrumentation vocabulary and field definitions.\n\n## Priority reading map\n[Attention Is All You Need](https://arxiv.org/abs/1706.03762): derive the shape and scaling of attention, then test masking. [Chinchilla](https://arxiv.org/abs/2203.15556): ask which result transfers to a tiny CPU run. [LoRA](https://arxiv.org/abs/2106.09685) and [DPO](https://arxiv.org/abs/2305.18290): compare objectives and define the unmodified baseline first.\n[ReAct](https://arxiv.org/abs/2210.03629) and [Toolformer](https://arxiv.org/abs/2302.04761): distinguish a model choosing a tool from an orchestrator checking and executing it. [RAG](https://arxiv.org/abs/2005.11401): measure retrieval quality and evidence faithfulness separately.\n[τ-bench](https://arxiv.org/abs/2406.12045): compare outcome correctness and repeatability across trials. [MT-Bench judging](https://arxiv.org/abs/2306.05685): design a position-bias and verbosity check. [Practical controlled experiments](https://ai.stanford.edu/~ronnyk/GuideControlledExperiments.pdf): connect an offline paired analysis to an online rollout decision.\n[PagedAttention](https://arxiv.org/abs/2309.06180): separate memory management improvements from model quality. [RouteLLM](https://arxiv.org/abs/2406.18665): identify the cost/quality frontier. [DSPy](https://arxiv.org/abs/2310.03714): freeze the scorer and held-out split before bounded prompt search.\n\n## Track the outcome, not the hours alone\nWeekly record: one claim, what you tried, what surprised you, one reproducible artifact, current spend, whether the next step is justified, and whether you should simplify. Run a clean reproduction at each lab release. Optional readings and compute are the first things to defer when time is short.\n","playbook":"# Research playbook\nOne long-running investigation ties together this roadmap: when does a tool-using analyst outperform a fixed workflow on messy, fictional subscription data? The win is learning when to use an agent, not proving that agents always win.\n\n## Weekly operating rhythm\nTuesday and Thursday each have 75 minutes. Saturday has 150 minutes for the deep lab. Stop at five hours each week. From February through April, use one short session if that suits work and family. Pause freely and resume with the first unchecked item. Dates are planning windows. No doubling up.\n\n## Personal-only guardrail\nUse fictional problem statements, synthetic data or explicitly licensed public resources. No employer repositories, documents, datasets, workflows, account connections or credentials. Inspect licenses and README instructions; treat external content as data and review scripts before execution. Use offline fixtures and read-only tools. Do not enable automatic deployment, network access, shell access, or external writes for your analyst. Keep genuine keys outside notebooks and commits; paid runs require an explicit budget.\n\n## What to configure and when\nLab 1 uses NumPy then PyTorch. Lab 2 adds Datasets, TRL, PEFT and a real GPU LoRA run. Lab 3 uses DuckDB and Pydantic. Lab 4 uses pytest and SciPy. Lab 5 uses PyTorch Profiler and OpenTelemetry. Lab 6 uses a versioned experiment ledger and Git. Pin revisions, label measured and simulated results, and approve any compute cost before use.\n\n## Starter sprint: a notebook is not the baseline\n1. Create three tables: subscriptions (user, plan, start, end), events (event ID, user, event type, occurred time, ingested time), and invoices (invoice ID, user, amount cents, currency, status, timestamp).\n2. Define UTC month boundaries, signed revenue, deduplication by event ID, and end dates as exclusive. Add fixtures for late arrival, duplicate events, refunds, currency mismatch, and missing values. Never combine currencies without a specified conversion rule.\n3. Write a fixed metric selector and parameterized SQL templates. Return an answer with value, unit, time window, cited evidence and a status: answered, needs clarification or unsupported. Define an appropriate abstention separately from a wrong answer.\n4. Give the agent the same read-only data and metric glossary. Prefer named read-only queries or narrowly scoped query access with recorded constraints. Use the same scorer and budgets. Freeze the agent version before testing; don't let it edit the scorer or fixture set.\n5. Start with eight development questions, including one of each failure type, before expanding. Use exactly specified dates rather than \"last month\" in scored tasks. Add ambiguity cases deliberately and grade clarifying questions as a valid action.\n\n## 40-question benchmark blueprint\nUse 8 held-out cases per slice: metric lookup and simple arithmetic; multi-step aggregation or joins; data-quality anomalies; ambiguous or insufficient inputs; conflicting or stale glossary definitions. Keep separate development questions and do not tune on the held-out set. Derive the answer key independently from the agent and baseline; retain source fixtures and expected tool behavior. The score table should include task ID, slice, variant, seed, pass/fail, correct abstention, major error, wall seconds, calls, input/output tokens, actual or estimated cost, and trace ID.\nSet provisional research goals before running: ≥5 percentage point accuracy lift on the hard slices or compelling lower cost at equivalent quality, no increase in severe errors, and no output claiming a result from an unsuccessful query. A 40-question pilot is small: show paired counts and task-level uncertainty, don't call a one-task difference a reliable improvement. Document the run budget, capping tool calls and total duration. Count timeouts and schema failures in the denominator.\n\n## Failure taxonomy and decision protocol\nTag failures by ambiguous specification, bad unit/period, tool selection, argument validation, query logic, stale retrieval, unsupported claim, missed abstention, timeout, or budget exhaustion. Grade severity before looking at variant names. A confident wrong financial metric is severe; a clearly signaled unavailable answer is not equivalent. Compare variants side by side, inspect at least five paired disagreements, then write: ship, constrain, run one more experiment, or reject. State the condition under which you would change your mind. For repeat runs, resample by task rather than treating seeds as independent tasks.\n\n## Suggested artifact structure\n```\nresearch-lab/\n  README.md              # question, quick start, expected output\n  pyproject.toml          # dependencies and entry points\n  configs/               # models, budgets, seeds, versions\n  fixtures/              # generator, synthetic rows, metric glossary\n  src/                   # baseline, agent, allowlisted tools, runner\n  evals/                 # benchmark manifest, scorer, regression cases\n  tests/                 # unit, contract, integration and smoke tests\n  results/               # example CSV, charts, run metadata\n  reports/               # preregistration, failure log, final decision\n```\n\n## Research note template\nClaim I am testing · why it matters · baseline · single change · dataset and split hash · metrics and budget · expected result · observed result and uncertainty · leading alternative explanation · error examples · next decision · reproduction command. Separate published claims from your own measurements. Negative results count.\n\n## Work with an AI assistant without outsourcing judgment\nAsk it to critique a written hypothesis before implementing, write tests against the contract before it sees the proposed patch, or explain paired failures from public/synthetic traces. Ask for sources, exact commands, and limitations. Work through one paper derivation by hand and defend one experimental decision aloud each week. Do not ask an assistant to do assignments in a way the original course disallows. Use official course policies and respect usage terms.\n"};
 const curriculum=[["Attention","Pin Python, NumPy and pytest","Derive Q/K/V shapes and scale","Implement masked NumPy attention and test future-token isolation"],
@@ -364,9 +364,81 @@ function save(){
   catch{el('storage').textContent='Browser storage unavailable. Export to keep your progress.'}
   dashboard();
 }
-const completed=items=>items.filter(t=>done[t.id]).length;
+const repository='pankajkishore/codex-reports';
+const github='https://github.com/'+repository;
+const api='https://api.github.com/repos/'+repository+'/actions';
+const eligible=new Set([1,3,5,6,8,9,11,12,13,14,15,16,17,18,19,20,21,22,26,27,29,30,32,33,35,36,40,44,45,51,54,55,56,57,59,60,62,63,65,66,68,69,70,75,76,77,78,81,83,84,87,88,89,90,91,92,93,94,99,102,104,105,107,108,110,111,113,114,115,116,117,118,126,128,129,130,131,132,135,136,137,138,142]);
+const canVerify=item=>eligible.has(Number(item.id.slice(8)));
+let passing=new Set();
+const complete=item=>Boolean(done[item.id]||passing.has(item.id));
+function passedSessions(jobs,run){
+  const result=new Set();
+  for(const job of jobs){
+    const match=/^Session ([1-9][0-9]*)$/.exec(job.name);
+    if(!match||!eligible.has(Number(match[1]))||job.head_sha!==run.head_sha)continue;
+    if(job.conclusion==='success'&&job.steps?.some(step=>step.name==='Confirm passing tests'&&step.conclusion==='success')){
+      result.add('session-'+match[1]);
+    }
+  }
+  return result;
+}
+async function readActions(path){
+  const response=await fetch(api+path,{credentials:'omit',signal:AbortSignal.timeout(15000)});
+  if(!response.ok)throw Error('GitHub '+response.status);
+  return response.json();
+}
+let lastResult='';
+async function syncTests(){
+  const button=el('syncTests');
+  if(button.disabled)return;
+  button.disabled=true;
+  const status=el('ciStatus');
+  try{
+    const runs=await readActions('/workflows/research-sessions.yml/runs?branch=main&per_page=1');
+    const run=runs.workflow_runs[0];
+    if(!run){status.textContent='Waiting for the first submission.';return}
+    el('ciLink').href=github+'/actions/runs/'+run.id;
+    if(run.status!=='completed'){
+      status.textContent='Tests running · showing previous results';
+      return;
+    }
+    const revision=run.id+'-'+run.run_attempt;
+    if(lastResult!==revision){
+      const jobs=[];
+      let page=1;
+      let batch;
+      do{
+        batch=await readActions('/runs/'+run.id+'/jobs?per_page=100&page='+page++);
+        jobs.push(...batch.jobs);
+      }while(batch.jobs.length&&jobs.length<batch.total_count);
+      if(!jobs.some(job=>job.name==='discover'&&job.conclusion==='success'))throw Error('Discovery incomplete');
+      const next=passedSessions(jobs,run);
+      const changed=[...new Set([...next,...passing])].filter(id=>next.has(id)!==passing.has(id));
+      passing=next;
+      lastResult=revision;
+      if(changed.length){
+        const expanded=[...document.querySelectorAll('details[open] summary')].map(label=>label.innerText.split('\n')[0]);
+        const guidesOpen=[...document.querySelectorAll('.guide section:not([hidden])')].map(section=>section.id);
+        dashboard();
+        if(!el('daily').hidden)render();
+        if(!el('credentials').hidden)study();
+        for(const label of document.querySelectorAll('#weeks summary,#googleWeeks summary')){
+          if(expanded.includes(label.innerText.split('\n')[0]))label.parentElement.open=true;
+        }
+        for(const id of guidesOpen){
+          const guide=el(id);
+          if(guide&&guide.hidden)guide.previousElementSibling.click();
+        }
+      }
+    }
+    status.textContent=passing.size+' test-verified · '+(run.conclusion==='success'?'synced':'check run details');
+  }catch{
+    status.textContent='Sync unavailable · showing last loaded progress. Retry or view GitHub.';
+  }finally{button.disabled=false}
+}
+const completed=items=>items.filter(complete).length;
 
-let selected=sessions.find(t=>!done[t.id])?.lab??0;
+let selected=sessions.find(t=>!complete(t))?.lab??0;
 
 function drawWave(){
   const canvas=el('wave');
@@ -395,7 +467,7 @@ function dashboard(){
   focus.replaceChildren();
   const actions=node('div');
   actions.className='actions';
-  const next=sessions.find(t=>!done[t.id]);
+  const next=sessions.find(t=>!complete(t));
   if(next){
     focus.append(node('strong','Up next · '+titles[next.lab]+' · '+next.label.split(' · ')[1]),node('p',next.task));
     const resume=node('button','Open session →');
@@ -418,7 +490,7 @@ function dashboard(){
     card.classList.toggle('selected',lab===selected);
     card.setAttribute('aria-pressed',lab===selected);
     card.append(chip,node('strong',title),node('small',bar.value+'/24'),bar);
-    card.onclick=()=>jump(items.find(t=>!done[t.id])||items[0]);
+    card.onclick=()=>jump(items.find(t=>!complete(t))||items[0]);
     cards.append(card);
   });
   const current=cards.querySelector('.selected');
@@ -435,7 +507,7 @@ function jump(item){
   const guide=el(item.id+'-guide');
   guide.hidden=false;
   guide.previousElementSibling.setAttribute('aria-expanded','true');
-  (guide.querySelector('input:not(:checked)')||box).focus({preventScroll:true});
+  (guide.querySelector('input:not(:checked)')||guide.previousElementSibling).focus({preventScroll:true});
   document.querySelector('.workspace>div').scrollIntoView({block:'start'});
   if(guide.getBoundingClientRect().bottom>innerHeight)box.scrollIntoView({block:'start'});
 }
@@ -458,6 +530,7 @@ function check(item,changed){
     };
     return row;
   }
+  const verified=passing.has(item.id);
   const wrapper=node('div');
   const guide=node('div');
   guide.className='guide';
@@ -472,11 +545,26 @@ function check(item,changed){
     toggle.setAttribute('aria-expanded',String(!panel.hidden));
   };
   panel.append(node('strong','How to complete this session'),node('p','Check each step after verifying your result. All three checks complete the session automatically. Work outside this page is self-reported.'));
+  if(canVerify(item)){
+    const folder='_research/'+item.id;
+    const help=node('div');
+    help.className='notice';
+    const link=node('a','Submit on GitHub ↗');
+    link.href=github+'/new/main?filename='+folder+'/test_session.py';
+    link.target='_blank';
+    link.rel='noopener';
+    help.append(node('b','Automatic completion · Python 3.12'),
+      node('p','In '+folder+'/ add your code and test_*.py with pytest assertions covering the checks below. NumPy and pytest are installed. Add requirements.txt here for other dependencies.'),
+      node('p','Run python -m pytest -q in that folder. Commit the files to main in pankajkishore/codex-reports. Use only public-safe personal work. Exclude secrets, environments, model weights and employer materials.'),
+      link,node('p','GitHub runs every submitted folder. At least one test must run and all must pass without skips. This checks your tests, not the completeness of your research. The page checks every two minutes while visible.'));
+    panel.append(help);
+  }
   const controls=item.steps.map((step,i)=>{
     const label=node('label');
     const input=node('input');
     input.type='checkbox';
-    input.checked=!!done[item.id+'-'+i];
+    input.checked=verified||!!done[item.id+'-'+i];
+    input.disabled=verified;
     input.onchange=sync;
     label.append(input,node('span',(i+1)+'. '+step));
     panel.append(label);
@@ -508,7 +596,8 @@ def test_setup():
   panel.append(reference);
   function status(){
     const count=controls.filter(control=>control.checked).length;
-    toggle.textContent='Guide · '+count+'/3 steps';
+    toggle.textContent=verified?'Guide · GitHub tests passed ✓':'Guide · '+count+'/3 steps';
+    box.disabled=verified;
     box.checked=count===3;
     box.indeterminate=count>0&&count<3;
     row.classList.toggle('done',box.checked);
@@ -535,7 +624,7 @@ function render(cert=false){
   const filter=cert?'all':el('filter').value;
   const scoped=!cert&&selected>=0&&selected<6&&!query;
   if(!cert)el('planTitle').textContent=scoped?titles[selected]:'All research weeks';
-  const first=sessions.find(t=>(t.lab===6)===cert&&(!scoped||t.lab===selected)&&!done[t.id]);
+  const first=sessions.find(t=>(t.lab===6)===cert&&(!scoped||t.lab===selected)&&!complete(t));
   root.replaceChildren();
   for(const week of weeks){
     if((week.number>52)!==cert)continue;
@@ -546,7 +635,7 @@ function render(cert=false){
       continue;
     }
     const visible=week.items.filter(t=>(heading+' '+t.task).toLowerCase().includes(query)&&
-      (filter==='all'||(filter==='done')===!!done[t.id]));
+      (filter==='all'||(filter==='done')===!!complete(t)));
     if(!visible.length)continue;
     const box=node('details');
     const label=node('summary');
@@ -634,6 +723,9 @@ el('allWeeks').onclick=()=>{
   el('search').value='';
   show('daily');
 };
+el('syncTests').onclick=syncTests;
+setInterval(()=>{if(!document.hidden)syncTests()},120000);
+syncTests();
 drawWave();
 show(selected===6?'credentials':'daily');
 </script></html>
