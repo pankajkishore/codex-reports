@@ -1,0 +1,79 @@
+name: Research session checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - '_research/session-*/**'
+      - '.github/workflows/research-sessions.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: research-sessions-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      sessions: ${{ steps.scan.outputs.sessions }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: scan
+        shell: python
+        run: |
+          import json
+          import os
+          from pathlib import Path
+
+          sessions = [
+              number for number in range(1, 145)
+              if Path(f"_research/session-{number}").is_dir()
+          ]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print("sessions=" + json.dumps(sessions), file=output)
+          print("Submitted sessions:", sessions)
+  check:
+    needs: discover
+    if: needs.discover.outputs.sessions != '[]'
+    name: Session ${{ matrix.session }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        session: ${{ fromJSON(needs.discover.outputs.sessions) }}
+    defaults:
+      run:
+        working-directory: _research/session-${{ matrix.session }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: |
+          python -m pip install pytest numpy
+          if [ -f requirements.txt ]; then
+            python -m pip install -r requirements.txt
+          fi
+          python -m pip check
+      - name: Run session tests
+        run: python -m pytest -q --junitxml="$RUNNER_TEMP/results.xml"
+      - name: Confirm passing tests
+        shell: python
+        run: |
+          import os
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          cases = ET.parse(Path(os.environ["RUNNER_TEMP"]) / "results.xml").findall(".//testcase")
+          if not cases or any(case.find(tag) is not None for case in cases for tag in ("skipped", "error", "failure")):
+              raise SystemExit("At least one test is required and every test must pass.")
+          print(len(cases), "passed")
