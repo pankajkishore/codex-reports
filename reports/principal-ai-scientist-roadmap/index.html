@@ -61,11 +61,20 @@ footer{padding:30px 0}.notice{font-size:13px;color:var(--soft);margin:16px 0}
 [hidden]{display:none!important}
 @media(max-width:850px){.workspace{grid-template-columns:minmax(0,1fr);gap:16px}#tracks{grid-template-columns:repeat(2,minmax(0,1fr))}#tracks button{padding:9px}#focus{max-width:80%}.stats div{padding:0 11px}}
 @media(max-width:600px){header{padding:23px 18px}canvas{opacity:.32;width:62%}#focus{max-width:100%}.actions{gap:6px}.actions button{padding:10px 13px;font-size:13px}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(even){border:0}.stats b{font-size:18px}#tracks{display:flex;overflow:auto;scroll-snap-type:x proximity}#tracks button{min-width:246px;scroll-snap-align:start;grid-template-rows:auto 6px}.brand{font-size:15px}.backup summary{padding:7px 10px}h2{font-size:19px}.card,.task,#weeks summary,#googleWeeks summary{padding:14px}.tools{gap:6px}.tools select{max-width:42%}nav{gap:13px}.tag{letter-spacing:.9px;font-size:10px}}
+.guide{margin:0 18px 16px 52px;font-size:14px}
+.guide>button{color:var(--purple);padding:6px 12px}
+.guide section{background:var(--bg);border-radius:12px;padding:14px;margin-top:8px}
+.guide label{display:flex;align-items:flex-start;gap:10px;padding:10px 0;cursor:pointer}
+.guide input{flex:none;width:18px;height:18px}
+.guide pre{background:#282239;color:white;padding:12px;border-radius:8px;overflow-wrap:anywhere}
+.guide p{margin:6px 0;color:var(--soft)}
+.task:has(+.guide){padding-bottom:6px}
+@media(max-width:600px){.guide{margin:0 10px 12px 14px}}
 </style><main><div class="top"><div class="brand">Research studio</div><details class="backup"><summary>My progress</summary><div><p id="storage">Saved in this browser. Export a backup to move progress between devices.</p><button id="export">Export</button> <button id="import">Import</button><input id="upload" type="file" accept=".json" hidden></div></details></div>
 <header><canvas aria-hidden="true" id="wave"></canvas><div class="tag">5 Jan 2027 – 28 Feb 2028 &nbsp; / &nbsp; 5 hrs per week max</div><h1>Principal AI Scientist</h1><div id="focus" aria-live="polite"></div></header>
 <section class="stats" aria-live="polite"><div><span>Overall progress</span><b id="percent"></b></div><div><span>Research sessions</span><b id="count"></b></div><div><span>Labs completed</span><b id="labs"></b></div><div><span>Certification earned</span><b id="badges"></b></div></section>
 <nav id="nav"><button data-tab="daily" class="active">Schedule</button><button data-tab="credentials">Google certification</button><button data-tab="playbook">Playbook</button><button data-tab="projects">Lab briefs</button><button data-tab="career">Career & interviews</button><button data-tab="readme">Resources</button></nav>
-<div class="workspace"><aside><h2>Learning path</h2><div id="tracks"></div><p class="notice">48 research weeks + 4 pauses, then 8 weeks for Google. February–April is flexible. Take a short session or pause whenever needed.</p></aside><div>
+<div class="workspace"><aside><h2>Learning path</h2><div id="tracks"></div><p class="notice">Open a session or select Guide. Checking all three steps completes it automatically. 48 research weeks + 4 pauses, then 8 weeks for Google. February–April is flexible. Take a short session or pause whenever needed.</p></aside><div>
 <section id="credentials" hidden></section><section id="daily"><div class="titlebar"><h2 id="planTitle"></h2><button id="allWeeks">All weeks</button></div><div class="tools"><input id="search" type="search" placeholder="Search topics or tasks" aria-label="Search roadmap"><select id="filter" aria-label="Filter roadmap tasks"><option value="all">All tasks</option><option value="open">Incomplete only</option><option value="done">Completed only</option></select></div><div id="weeks"></div></section><section id="document" class="card" hidden></section></div></div><footer>Personal research · Public, licensed or synthetic data only. Exclude employer materials.</footer></main><script>
 const data={"projects":"# Six labs and release criteria\nShip an artifact and decision memo for every lab. Publish public or synthetic artifacts only. Every release includes an executable quick start, pinned dependencies and data provenance, a test command, actual results or clearly labeled simulations, and a limitations section.\n\n## Lab 1 · Mini decoder and scaling memo | Weeks 1–9\nQuestion: Can we reproduce expected attention behavior and characterize a tiny decoder's validation-loss/compute trade-off?\nBuild: tokenizer, causal attention, decoder, trainer, checkpointing and learning curves. Rebuild the NumPy decoder and training loop in PyTorch. Compare outputs and gradients across implementations and two matched-budget settings. Keep the test split and random seeds fixed.\nAcceptance: full test pass, no future-token leakage, one batch overfits, checkpoint restores, and independent rerun reproduces a curve within a stated tolerance. Deliver code, unit test output, shape derivation and a two-page scaling memo.\n\n## Lab 2 · Post-training for verifiable reasoning | Weeks 10–20\nQuestion: Does a small adaptation improve exact outcomes on held-out task families rather than surface formatting?\nBuild: a synthetic dataset with canonical answers, a deterministic verifier, a base/few-shot baseline and a real GPU LoRA fine-tune on Qwen/Qwen2.5-0.5B-Instruct with Hugging Face Datasets, TRL and PEFT, plus a DPO comparison. Add a verifier-guided search alternative with matched inference budget where feasible.\nAcceptance: no train/test template overlap, clear malformed-output policy, a held-out scorecard with uncertainty, error slices for unit and format mistakes, and explicit compute costs. Record GPU type, runtime, memory, spend and adapter revision. CPU checks are preparation only. Keep the GPU milestone open until a real run completes.\n\n## Lab 3 · Tool-using subscription analyst | Weeks 21–28\nQuestion: On which question types does agent planning outperform deterministic templates?\nBuild: fixed SQL, fixed model workflow, typed metric glossary lookup, evidence-aware agent, and optional planner/executor ablation. Use an isolated read-only synthetic store with maximum calls, result rows, and timeouts.\nAcceptance: full trace on each development task, safe abstention on insufficient data, bounded exits after simulated timeouts, same inputs/limits for all three workflows, and clean demo with no private data or automatic external actions.\n\n## Lab 4 · Evaluation science and reliability | Weeks 29–36\nQuestion: Are the relative gains stable, evidence-backed and meaningful against the fixed baseline?\nBuild: 40 held-out tasks, 5 explicit slices, deterministic answer scores, a calibrated judge only for subjective fields, and a reproducible paired analysis.\nAcceptance: independent answer keys, immutable manifest and versioned scorer, complete denominator, paired uncertainty, calibrated judging report, and signed-off go/no-go memo. Release no system with a new severe-failure pattern just because average accuracy increased.\n\n## Lab 5 · Cost-aware serving and routing | Weeks 37–44\nQuestion: Can a simple router approach the stronger model's quality at lower cost under realistic budgets?\nBuild: fixed cheaper/stronger versions, a rule-based router, an offline replay harness, observability, and budget exhaustion behavior. Separate measured timings from mock or replay timings.\nAcceptance: report p50/p95, accuracy, major-error count, per-task cost and failure rate; tune only on development data; show one workload or slice where routing doesn't help. Make deployment a decision, not a requirement.\n\n## Lab 6 · Bounded research capstone | Weeks 45–52\nQuestion: Can a small, reproducible search improve a single agent decision without overfitting or degrading safety and cost?\nBuild: grid or elementary optimizer over a fixed prompt/tool-configuration space, versioned trial ledger, limits and a manually approved final comparison. Do not allow the optimizer to change its own scorer, access policy or experimental limits.\nAcceptance: show a matched-budget comparison, reproducible run, one replication, public artifact audit, and research report with uncertainty and limitations. Present a 5-minute demo and a 20-minute defense. If nothing improves, publish the negative result and why it matters.\n","career":"# Career and technical interviews\nTarget applied AI research, agent evaluation or agent reliability roles. This is a personal learning program, not a promotion promise. Use only public or synthetic artifacts.\n\n## Build principal-level evidence\nAt the end of each lab, write a decision memo: problem and stakes, alternatives, experiment design, evidence, risks, trade-off, decision and next step. Show how you used uncertainty to choose, not simply how many frameworks you tried. Keep a compact evidence index: one code link, plot, failure example and key decision per lab.\n\n## Self-assessment rubric (0–3 for each)\nMechanistic depth: derive, implement and test a model component. Experimental rigor: state an estimand, tune only on development data, estimate uncertainty and show negative results. System judgment: choose between a fixed workflow, single agent or several roles under measurable constraints. Reliability: design typed tools, honest abstention, traceability, and an offline release gate. Communication: present the practical decision and limits to both engineers and non-specialists.\n0 = absent; 1 = describe; 2 = implement and measure; 3 = independently reproduce and defend the result. Review every fourth week. Aim for evidence of 2 or higher across dimensions before using a project as a portfolio centerpiece.\n\n## Six practice rounds\n1. Whiteboard attention, masks, KV-cache memory and how you verified gradients.\n2. Compare SFT, LoRA, preference optimization and reward-based search. Explain what you would measure before spending on GPUs.\n3. Design an analyst with typed tools, bounded loops, evidence citations and no access to production data.\n4. Build an evaluation around paired tasks, severe failures, calibrated judgments and subgroup pitfalls. State how to stop leakage.\n5. Defend a serving/routing decision with latency, cost, quality and fallback. Show where a simpler method wins.\n6. Give a 20-minute capstone defense: 3 minutes problem, 5 methods, 5 evidence, 4 failures and limits, 3 decision and next steps.\n\n## Portfolio exit package\nOne flagship repo with clearly marked synthetic data, a clean README and a 5-minute demo. One research report with actual measured results, methodology and limitations. Three project bullets supported by evidence, using no internal examples or materials. One reusable architecture diagram and five interview stories from personal work: an ambiguous decision, a failed hypothesis, a reliability trade-off, a replication surprise, and a result that changed a decision.\n","readme":"# Setup & readings\nPin Python, Git, pytest, NumPy and PyTorch for Lab 1. Add Hugging Face Datasets, Transformers, TRL and PEFT for Lab 2. Check the [Qwen model card](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct), pin the revision and verify the Apache 2.0 license. Use a free or already available GPU if possible. Confirm any spend before running.\n\n## First session checklist\nCreate a virtual environment, capture Python/OS versions, initialize a personal repo with a .gitignore and dependency lockfile, and run pytest on a tiny numerical fixture. Keep secrets out of worktrees, libraries, commit history and benchmark outputs. Document CPU, hosted, replayed and simulated runs distinctly.\n```\npython -m venv .venv\nsource .venv/bin/activate\npython -m pip install numpy pytest\npython -m pytest -q\n```\nUse an expected failing test during setup to prove your test runner catches real failures. Prefer a single executable command for each lab's fast path.\n\n## Optional Stanford reading\n[CS224N](https://web.stanford.edu/class/cs224n/) first for NLP and attention, then [CS234](https://web.stanford.edu/class/cs234/) for reinforcement learning. [CS336](https://cs336.stanford.edu/) offers additional systems reading. Verify eligibility, cost and what credential is actually awarded before enrolling. Reading is outside the progress totals and can replace reading time within a session.\n## Tools and references\n[Hugging Face LLM course](https://huggingface.co/learn/llm-course/chapter1/1): tokenizers and model tooling. [Hugging Face Agents course](https://huggingface.co/learn/agents-course/unit0/introduction): action loops and tools. [Berkeley CS285](https://rail.eecs.berkeley.edu/deeprlcourse/): reward objectives, policy gradients and constraints. [Inspect](https://inspect.aisi.org.uk/): reproducible evaluation design. [OpenTelemetry GenAI conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/): instrumentation vocabulary and field definitions.\n\n## Priority reading map\n[Attention Is All You Need](https://arxiv.org/abs/1706.03762): derive the shape and scaling of attention, then test masking. [Chinchilla](https://arxiv.org/abs/2203.15556): ask which result transfers to a tiny CPU run. [LoRA](https://arxiv.org/abs/2106.09685) and [DPO](https://arxiv.org/abs/2305.18290): compare objectives and define the unmodified baseline first.\n[ReAct](https://arxiv.org/abs/2210.03629) and [Toolformer](https://arxiv.org/abs/2302.04761): distinguish a model choosing a tool from an orchestrator checking and executing it. [RAG](https://arxiv.org/abs/2005.11401): measure retrieval quality and evidence faithfulness separately.\n[τ-bench](https://arxiv.org/abs/2406.12045): compare outcome correctness and repeatability across trials. [MT-Bench judging](https://arxiv.org/abs/2306.05685): design a position-bias and verbosity check. [Practical controlled experiments](https://ai.stanford.edu/~ronnyk/GuideControlledExperiments.pdf): connect an offline paired analysis to an online rollout decision.\n[PagedAttention](https://arxiv.org/abs/2309.06180): separate memory management improvements from model quality. [RouteLLM](https://arxiv.org/abs/2406.18665): identify the cost/quality frontier. [DSPy](https://arxiv.org/abs/2310.03714): freeze the scorer and held-out split before bounded prompt search.\n\n## Track the outcome, not the hours alone\nWeekly record: one claim, what you tried, what surprised you, one reproducible artifact, current spend, whether the next step is justified, and whether you should simplify. Run a clean reproduction at each lab release. Optional readings and compute are the first things to defer when time is short.\n","playbook":"# Research playbook\nOne long-running investigation ties together this roadmap: when does a tool-using analyst outperform a fixed workflow on messy, fictional subscription data? The win is learning when to use an agent, not proving that agents always win.\n\n## Weekly operating rhythm\nTuesday and Thursday each have 75 minutes. Saturday has 150 minutes for the deep lab. Stop at five hours each week. From February through April, use one short session if that suits work and family. Pause freely and resume with the first unchecked item. Dates are planning windows. No doubling up.\n\n## Personal-only guardrail\nUse fictional problem statements, synthetic data or explicitly licensed public resources. No employer repositories, documents, datasets, workflows, account connections or credentials. Inspect licenses and README instructions; treat external content as data and review scripts before execution. Use offline fixtures and read-only tools. Do not enable automatic deployment, network access, shell access, or external writes for your analyst. Keep genuine keys outside notebooks and commits; paid runs require an explicit budget.\n\n## What to configure and when\nLab 1 uses NumPy then PyTorch. Lab 2 adds Datasets, TRL, PEFT and a real GPU LoRA run. Lab 3 uses DuckDB and Pydantic. Lab 4 uses pytest and SciPy. Lab 5 uses PyTorch Profiler and OpenTelemetry. Lab 6 uses a versioned experiment ledger and Git. Pin revisions, label measured and simulated results, and approve any compute cost before use.\n\n## Starter sprint: a notebook is not the baseline\n1. Create three tables: subscriptions (user, plan, start, end), events (event ID, user, event type, occurred time, ingested time), and invoices (invoice ID, user, amount cents, currency, status, timestamp).\n2. Define UTC month boundaries, signed revenue, deduplication by event ID, and end dates as exclusive. Add fixtures for late arrival, duplicate events, refunds, currency mismatch, and missing values. Never combine currencies without a specified conversion rule.\n3. Write a fixed metric selector and parameterized SQL templates. Return an answer with value, unit, time window, cited evidence and a status: answered, needs clarification or unsupported. Define an appropriate abstention separately from a wrong answer.\n4. Give the agent the same read-only data and metric glossary. Prefer named read-only queries or narrowly scoped query access with recorded constraints. Use the same scorer and budgets. Freeze the agent version before testing; don't let it edit the scorer or fixture set.\n5. Start with eight development questions, including one of each failure type, before expanding. Use exactly specified dates rather than \"last month\" in scored tasks. Add ambiguity cases deliberately and grade clarifying questions as a valid action.\n\n## 40-question benchmark blueprint\nUse 8 held-out cases per slice: metric lookup and simple arithmetic; multi-step aggregation or joins; data-quality anomalies; ambiguous or insufficient inputs; conflicting or stale glossary definitions. Keep separate development questions and do not tune on the held-out set. Derive the answer key independently from the agent and baseline; retain source fixtures and expected tool behavior. The score table should include task ID, slice, variant, seed, pass/fail, correct abstention, major error, wall seconds, calls, input/output tokens, actual or estimated cost, and trace ID.\nSet provisional research goals before running: ≥5 percentage point accuracy lift on the hard slices or compelling lower cost at equivalent quality, no increase in severe errors, and no output claiming a result from an unsuccessful query. A 40-question pilot is small: show paired counts and task-level uncertainty, don't call a one-task difference a reliable improvement. Document the run budget, capping tool calls and total duration. Count timeouts and schema failures in the denominator.\n\n## Failure taxonomy and decision protocol\nTag failures by ambiguous specification, bad unit/period, tool selection, argument validation, query logic, stale retrieval, unsupported claim, missed abstention, timeout, or budget exhaustion. Grade severity before looking at variant names. A confident wrong financial metric is severe; a clearly signaled unavailable answer is not equivalent. Compare variants side by side, inspect at least five paired disagreements, then write: ship, constrain, run one more experiment, or reject. State the condition under which you would change your mind. For repeat runs, resample by task rather than treating seeds as independent tasks.\n\n## Suggested artifact structure\n```\nresearch-lab/\n  README.md              # question, quick start, expected output\n  pyproject.toml          # dependencies and entry points\n  configs/               # models, budgets, seeds, versions\n  fixtures/              # generator, synthetic rows, metric glossary\n  src/                   # baseline, agent, allowlisted tools, runner\n  evals/                 # benchmark manifest, scorer, regression cases\n  tests/                 # unit, contract, integration and smoke tests\n  results/               # example CSV, charts, run metadata\n  reports/               # preregistration, failure log, final decision\n```\n\n## Research note template\nClaim I am testing · why it matters · baseline · single change · dataset and split hash · metrics and budget · expected result · observed result and uncertainty · leading alternative explanation · error examples · next decision · reproduction command. Separate published claims from your own measurements. Negative results count.\n\n## Work with an AI assistant without outsourcing judgment\nAsk it to critique a written hypothesis before implementing, write tests against the contract before it sees the proposed patch, or explain paired failures from public/synthetic traces. Ask for sources, exact commands, and limitations. Work through one paper derivation by hand and defend one experimental decision aloud each week. Do not ask an assistant to do assignments in a way the original course disallows. Use official course policies and respect usage terms.\n"};
 const curriculum=[["Attention","Pin Python, NumPy and pytest","Derive Q/K/V shapes and scale","Implement masked NumPy attention and test future-token isolation"],
@@ -155,10 +164,189 @@ for(let number=1;number<=60;number++){
 }
 const key='principal-ai-roadmap-2027';
 const oldKey='principal-ai-roadmap-v1';
+const guides=[["Open a terminal in a new personal project folder. Create and activate the environment using the commands below.","Install packages, record the interpreter version and freeze dependencies. Save the smoke test as test_setup.py.","Run python -m pytest -q. Confirm a passing test and check that requirements.txt contains exact numpy and pytest versions."],
+["Draw X with 4 token rows and 8 columns. Choose one head with three 8×4 projection matrices.","Multiply X by each projection. Write the dimensions of Q, K, V and QKᵀ. Divide scores by √4 to stabilize variance.","Verify three 4×4 projections and 4×4 scores. Multiply row-wise softmax weights by V and confirm a 4×4 output."],
+["Generate three seeded 4×4 arrays. Compute Q @ K.T / 2 and replace entries above the diagonal with minus infinity.","Subtract each row maximum, exponentiate, divide by row sums and multiply by V. Check weights sum to one.","Change the final key and value. Use np.testing.assert_allclose on the first three output rows. Remove the mask once and confirm the test catches leakage."],
+["Write three fictional subscription sentences with dates and punctuation.","Generate 100 variations with a fixed seed and reserve separate validation templates.","Save UTF-8 files and verify identical hashes on regeneration."],
+["Sort the unique training characters and assign IDs plus an unknown ID.","Build encode with a dictionary and decode with its inverse.","Assert decode(encode(text)) equals text for known characters, repeated spaces and empty input. Test unknowns separately."],
+["Take five token IDs. Use the first four as input and last four as targets.","Add position vectors to embeddings. Compare the same character at two positions.","Assert targets[:-1] equal inputs[1:] and identical tokens acquire distinct position vectors."],
+["Sketch input → normalization → attention → residual add.","Repeat for normalization → feed-forward → residual add.","Annotate every tensor shape and check both additions preserve width."],
+["Initialize seeded 8×32 and 32×8 weights.","Apply linear, ReLU and linear transforms independently per token.","Verify output shape matches input and zero weights leave the residual unchanged."],
+["Combine embeddings, masked attention with output projection and feed-forward residuals.","Project hidden states to vocabulary logits using an 8×vocab matrix.","Assert one score per vocabulary entry per position and rerun the future-token test."],
+["Use logits [0,0] with target index 1. Convert to probabilities.","Compute negative log target probability and derive softmax minus one-hot.","Check loss ≈0.6931 and gradient [0.5,−0.5]."],
+["Select one weight and compute loss at w ± 0.00001 in float64.","Divide the loss difference by 0.00002 and compare with the analytical derivative.","Save absolute error for five weights and investigate errors above 0.0001."],
+["Freeze NumPy hidden states and fit the output layer first.","Update weights with hidden.T @ (probabilities − one_hot) divided by token count.","Plot loss over 50 updates and save weights with np.savez. Reload and compare logits."],
+["Install torch in the virtual environment and refresh the dependency lock.","Use torch.from_numpy on a saved batch. Check shapes, dtype and device.","Compare tensor and NumPy matrix products. Demonstrate shared memory and clone for independent edits."],
+["Create token and position nn.Embedding tables. Copy the NumPy values.","Implement attention with transpose, masked_fill and softmax along the last axis.","With dropout off, compare one head against the NumPy fixture."],
+["Wrap embeddings, residual blocks and vocabulary projection in nn.Module.","Implement forward on integer batches shaped [B,T]. Return [B,T,V] logits.","Run two sequences together. Match individual outputs and count trainable parameters."],
+["Create shifted TensorDataset pairs and seed the DataLoader generator.","Inspect one batch and construct AdamW over model.parameters().","Verify integer targets and record batch size, learning rate and seed."],
+["Flatten logits and targets for cross_entropy. Clear gradients and call backward.","Inspect named parameters for missing or nonfinite gradients.","Check one gradient numerically and verify optimizer.step changes a weight."],
+["Reuse a single batch with dropout disabled. Repeat zero_grad, forward, loss, backward and step.","Log loss and token accuracy every ten updates.","Confirm the batch can be memorized or isolate conflicting labels. Save the training script and log."],
+["Load identical weights into both models. Transpose linear weights where needed.","Compare embeddings, attention output, residuals and logits in order.","Record the first divergence or pass np.testing.assert_allclose with stated tolerances."],
+["Save model and optimizer state, step, RNG and batch position.","Restore into a fresh process and replay the next batch.","Compare next loss and weights against uninterrupted training."],
+["Choose two widths and a fixed runtime or estimated compute cap.","Train on the same split and measure validation loss at matched budget points.","Plot both curves with seed, hardware and actual consumption."],
+["Build a fresh environment from the lockfile.","Run pytest and the smallest training command.","Record exact commands, versions and pass count in README."],
+["Compare repeat runs with the observed width effect.","List variation from seed, hardware and tiny data.","Write which claims survive those limitations."],
+["Bundle code, shape notes, tests, checkpoints and curves.","Write a decision memo comparing widths, evidence, uncertainty and next action.","Run the README from a clean copy and tag the lab release locally."],
+["Define synthetic arithmetic tasks for counts, discounts and unit conversion.","Write parameterized templates with deterministic reference functions.","Hand-check one normal and one edge case per family."],
+["Assign template IDs to train, development and test groups before sampling.","Generate rows with unique IDs, seeds and expected units.","Assert template ID sets are disjoint and remove duplicate prompts."],
+["Install datasets, transformers, trl, peft and accelerate in a separate environment.","Use Dataset.from_list for each split, wrap in DatasetDict and save_to_disk.","Reload and verify row counts, schema and canonical answers. Freeze versions."],
+["Specify required answer and unit fields plus a numeric tolerance.","Reject missing values, nonfinite numbers and extra prose consistently.","Document valid, incorrect and malformed examples with expected scores."],
+["Construct boundary tests around rounding, negative values and cents versus dollars.","Parametrize pytest cases with expected normalized values.","Verify invalid units fail even when the number matches."],
+["Parse predictions by case ID and left-join onto all expected IDs.","Score malformed and missing answers as failures. Group by family and unit.","Confirm totals reconcile and save a per-case score file."],
+["Open the linked model card and check license and memory needs.","Copy the exact model commit from Files and versions into configuration.","Load tokenizer and model with the same revision. Record versions and model ID."],
+["Format user and assistant messages via apply_chat_template.","Inspect the generated tokens and generation prompt for duplicate special tokens.","Decode one response excluding prompt tokens and save the fixture."],
+["Freeze decoding settings and choose examples only from training.","Run zero-shot and few-shot on the same development prompts.","Save raw responses, accuracy, malformed rate and token counts for both."],
+["Write a short prompt and target. Align each logit to the next token.","Compute average negative log likelihood over answer tokens only.","Verify changing a masked prompt label leaves the loss unchanged."],
+["Print one short and one padded token sequence with labels.","Mark padding and excluded prompt labels −100. Keep answer tokens supervised.","Decode supervised positions and confirm no example has zero targets."],
+["Configure TRL SFTTrainer on a tiny training subset with max_steps=2.","Inspect a batch before training and log loss and memory per step.","Confirm finite loss and a reloadable checkpoint. Record the exact configuration."],
+["Inspect named_modules for q_proj and v_proj.","Start with PEFT LoraConfig rank 8, alpha 16 and causal language modeling.","Compare trainable parameter counts to the frozen base and save the config."],
+["Check GPU availability, free memory and approved runtime cost before using compute.","Attach adapters with PEFT. Print trainable parameters and run a single small batch.","Verify only adapter weights change and set a hard step limit and stop condition."],
+["Use a real CUDA GPU. Run the tested SFTTrainer with PEFT, batch size 1 and a capped training subset.","Record GPU name, peak allocated memory, elapsed time, training loss and actual spend. Save adapter and tokenizer.","Reload the adapter onto the pinned base and generate a prediction. Keep this step open until the GPU run succeeds."],
+["Pair a verified answer and a plausible wrong answer for each training prompt.","Write prompt, chosen and rejected fields. Remove ties and duplicates.","Review ten pairs for formatting shortcuts and check split isolation."],
+["Compute chosen minus rejected log probabilities for policy and reference.","Subtract reference margin from policy margin and apply −log sigmoid with beta scaling.","Check identical models yield loss ln(2) and a larger policy margin lowers loss."],
+["Start from the saved adapter with a frozen reference snapshot.","Run TRL DPOTrainer on a small fixed pair subset within budget.","Compare chosen margins and exact-match development results before and after."],
+["List base, few-shot, SFT-LoRA and DPO checkpoints.","Freeze generation limits, seeds and scoring rules before final evaluation.","Write a manifest with model hashes and identical case IDs."],
+["Recheck template IDs across training, preference and test data.","Search for normalized prompt duplicates and answer leakage in examples.","Resolve collisions before scoring and save the audit report."],
+["Generate outputs for every frozen variant on the sealed test set.","Resample matched case IDs together to estimate accuracy-difference intervals.","Report unit and format errors, uncertainty and cost alongside accuracy."],
+["Start a fresh process with the pinned model and saved adapter.","Repeat one fixture with deterministic decoding.","Compare output IDs and document any mismatch."],
+["Compute training cost and inference cost separately per variant.","Compare gains against the baseline and uncertainty interval.","Identify where adaptation helps and where a simpler prompt suffices."],
+["Package the adapter manifest, scorer, GPU log and scorecard.","Explain SFT as the objective, LoRA as the adaptation method and DPO as a preference step.","Write the adoption decision and verify reproduction instructions from a clean copy."],
+["Define monthly recurring revenue and churn denominators.","Specify refunds, trials, cancellation dates and time zones.","Calculate both metrics by hand for three fictional customers."],
+["Design account, subscription and event tables with primary keys.","Include duplicate invoices, upgrades, late refunds and reactivations.","Draw cardinalities and list expected totals after deduplication."],
+["Install duckdb and populate the tables with a fixed random seed.","Close the writer and reopen with read_only=True.","Check row counts and confirm an attempted test write is refused."],
+["Choose two revenue, two churn, two cohort and two ambiguous questions.","Give each a date range, unit and required evidence.","Save eight numbered prompts and expected answer types."],
+["Use the synthetic event ledger independently of the workflow SQL.","Hand-calculate totals or document why an answer is impossible.","Record derivations and compare with a second calculation."],
+["Load the eight cases with pytest parametrization.","Validate unique IDs, dates, units and references to real fixture rows.","Hash the fixture and record the eight IDs in a development manifest."],
+["Map each supported question type to a parameterized SELECT.","Bind dates and account IDs separately. Return an explicit unsupported status otherwise.","Check each query against the hand-derived answers."],
+["Count rows before and after each join.","Insert a duplicate into a disposable fixture and deduplicate by event ID.","Verify revenue is invariant and distinct renewals remain counted."],
+["Time each template with perf_counter including fetch time.","Log case ID, result, elapsed time and compute basis.","Confirm eight trace records and zero model calls."],
+["Choose one pinned model and a fixed sequence of retrieval and generation.","Write a prompt with the glossary, evidence and output fields.","Save prompt hash, decoding settings and maximum calls."],
+["Define a Pydantic model for answer, units, evidence IDs and abstention.","Validate correct, malformed and contradictory responses.","Ensure failures produce explicit error records."],
+["Run the fixed sequence on the original eight IDs.","Save tokens, call count, latency, result and validation status.","Join scores to the SQL baseline by ID."],
+["Draw states for plan, act, observe, answer and abstain.","Set maximum steps, timeout and repeated-action limits.","Trace a successful path and a forced stop by hand."],
+["Define typed inputs for glossary and approved metric templates.","Restrict allowed fields and cap returned rows. Reject arbitrary SQL.","Test invalid dates, unknown metrics and excessive row requests."],
+["Let the model choose one typed action from the allowed list.","Validate each action, append its observation and decrement the budget.","Record one multi-step trace and one bounded abstention."],
+["Stub empty rows, missing columns and a delayed response.","Run each failure against both model workflows.","Record expected recovery or abstention for each."],
+["Pass an ambiguous prompt and a malformed tool request.","Verify no invented numeric answer or unvalidated call escapes.","Assert stop reasons and error labels in pytest."],
+["Replay stored observations offline in recorded order.","Compare final states, evidence IDs and tool counts.","Save a regression fixture for every mismatch."],
+["Choose shared time, evidence and output limits.","Set equal model settings for both model workflows and log actual calls.","Freeze a configuration used by all runners."],
+["Join manifests on case ID, data hash and evaluation version.","Check equal visibility of data and identical answer rules.","Resolve any unequal inputs before comparison."],
+["Run SQL, fixed model and adaptive agent on the eight IDs.","Compute accuracy over all eight, end-to-end latency and cost per attempt.","Save 24 outcomes and a paired comparison table."],
+["Disconnect live model calls and load stored responses.","Run a single demo command on a clean fixture.","Compare replay answers and label replay timings explicitly."],
+["Select one error or deliberately constructed stress case per workflow.","Locate the first incorrect query, tool choice or inference.","Document the smallest failing input and a possible fix."],
+["Bundle fixture, prompts, trace schema and runner.","Write a decision memo explaining when to use each workflow.","Reproduce the comparison from README and tag the release."],
+["Choose five slices such as revenue, churn, cohort, ambiguity and data quality.","Write inclusion rules and expected failure modes.","Assign each planned case exactly one primary slice."],
+["Design eight new questions per slice with varied date boundaries.","Exclude development templates and near-duplicate wording.","Verify 40 unique IDs and eight per slice."],
+["Use a separate seed and generate new event histories.","Keep solutions outside runner inputs.","Check no overlap with the eight development examples."],
+["Compute reference answers from events with independent code.","Check a boundary case per slice manually.","Save expected value, tolerance, units and evidence separately."],
+["Compare normalized questions with development prompts.","Review ambiguous requests against the abstention policy.","Replace leaked cases and document revisions."],
+["Serialize the final manifest in stable ID order.","Calculate SHA-256 for inputs, keys and scorer files.","Record hashes in a read-only release manifest."],
+["Specify absolute tolerance for money and percentage-point tolerance for rates.","Test just inside and outside each threshold.","Reject wrong units even when numbers agree."],
+["Define severe failures such as fabricated revenue or unsupported claims.","Separate correct abstentions from timeouts and invalid outputs.","Save examples for every scoring label."],
+["Parameterize pytest with valid, empty, duplicated and malformed results.","Check scoring is invariant to submission order.","Run tests and pin the passing scorer revision."],
+["Select development explanations needing human judgment.","Score evidence support and clarity with a written rubric.","Store labels independently of model identities."],
+["Present equivalent answers in reversed order and with added verbosity.","Compare ratings for the matched pairs.","Report preference flips and possible bias."],
+["Compare judge labels with human labels in a confusion matrix.","Inspect disagreements and revise the rubric on development only.","Freeze the judge or retain manual review if agreement is poor."],
+["Choose the primary paired accuracy contrast and acceptable cost increase.","Define minimum improvement and severe-error limits before scoring.","Date the decision criteria and save them with the manifest."],
+["Pin dependencies, runner commit, model revisions and randomness.","Serialize tool budgets and scoring rules.","Verify a second process reads the identical configuration."],
+["Run development cases with one simulated missing prediction.","Left-join outputs to the full manifest and score missing attempts.","Verify every workflow keeps all eight denominators."],
+["Recompute hashes for held-out inputs and keys.","Compare with the sealed manifest and test unique IDs.","Stop on any discrepancy and document the audit."],
+["Compare workflow configurations for evidence, limits and model access.","Confirm answer keys cannot enter prompts.","Save the preflight comparison and resolve discrepancies."],
+["Execute three frozen workflows on all 40 cases.","Write raw outputs incrementally with unique run and case IDs.","Confirm 120 attempts including explicit failures before scoring."],
+["Group results by workflow and status.","Reconcile success, refusal, timeout and error counts to 40.","Publish counts beside each accuracy denominator."],
+["Calculate accuracy and severe errors by slice.","Inspect paired wins and losses for each group of eight.","Identify unstable conclusions caused by small samples."],
+["Align outcome arrays by ID and use scipy.stats.bootstrap with paired=True for score differences.","Set a random seed and inspect degenerate intervals.","Plot paired deltas with uncertainty, latency and cost."],
+["Rebuild scores from raw outputs in a clean environment.","Compare saved and recomputed metrics within tolerance.","Save the reproduction command and diff."],
+["Read every severe failure and disputed judgment.","Check whether any violation triggers the predeclared stop rule.","Write a risk register with case IDs."],
+["Package the harness, immutable hashes, scorecard and bias audit.","Apply the frozen criteria and write the go/no-go memo.","Verify the report can be regenerated without new model calls."],
+["Measure prompt lengths from synthetic development traces.","Choose short and long buckets with fixed output limits.","Save IDs and expected bucket counts."],
+["Choose two local model sizes or precision settings.","Pin revisions, devices, generation parameters and tokenizers.","Record differences that could confound comparisons."],
+["Serialize inputs, outputs and recorded timings separately.","Build a replay reader that preserves original IDs.","Label live, replay and simulation in every result."],
+["Multiply parameter count by bytes per weight.","Estimate cache bytes as 2 × layers × KV heads × head width × tokens × batch × bytes.","Calculate two context lengths and check units in MiB."],
+["Add weights, cache and activation allowance.","Vary batch size and context length independently.","Write a memory ceiling before measuring."],
+["Wrap one generation in torch.profiler.profile with profile_memory enabled.","Compare allocation events and device peak counters where available.","Record observed peaks and explain gaps from the estimate."],
+["Define when request timing starts and ends.","Run warm-ups until timing stabilizes and label them separately.","Record synchronization method and repeat count."],
+["Measure prompt processing through first token.","Measure subsequent token intervals separately.","Report first-token latency and tokens per second."],
+["Create OpenTelemetry spans around request, model and tool work.","Export local durations with IDs and no raw prompts.","Compute median and 95th percentile with sample count."],
+["Estimate how batching changes throughput and waiting time.","Write predictions for batch sizes 1, 2 and 4.","Choose the metric that would falsify each prediction."],
+["Set a queue bound, timeout and memory threshold.","Estimate peak usage for concurrent requests.","Test rejection when the limit is reached."],
+["Replay the same workload at each safe batch size.","Measure completed requests per second and p95 latency.","Mark the point where throughput flattens or latency exceeds budget."],
+["Record hardware hourly rate or token rates with date and units.","Separate idle time from active time.","Compare two utilization assumptions."],
+["Divide billed compute time by attempts or apply token prices.","Include retries and distinguish measured from estimated spend.","Reconcile totals with the run ledger."],
+["Join correctness and cost by request ID.","Plot mean cost versus accuracy for both fixed policies.","Annotate severe errors and uncertainty."],
+["Choose one observable feature such as missing evidence.","Measure its association with errors on development data.","Verify it is available before routing."],
+["Sweep candidate thresholds on development traces.","Reject thresholds exceeding the budget.","Freeze the selected threshold and tie-breaking rule."],
+["Implement cheap-first selection with escalation on weak evidence.","Check remaining spend before each call.","Test exactly-at-limit and over-limit requests."],
+["Simulate a delayed endpoint and near-zero remaining budget.","Record timeout, fallback and abstention paths.","Verify bounded retries and no budget overrun."],
+["Identify high-impact wrong answers in stress traces.","Compare severe counts to the frozen limit.","Record which scenarios block deployment."],
+["Create a fresh workload from unused seeds.","Compare routed and fixed systems on identical requests.","Show a losing slice or report none observed and test a stress case."],
+["Repeat the same workload after fresh warm-up.","Compare run-to-run variation in throughput and p95.","Save raw repeats with hardware metadata."],
+["List capacity, latency, reliability and price constraints.","Identify the simplest policy meeting each constraint.","Write a decision and its reversal conditions."],
+["Package traces, pricing assumptions, calculator and plots.","Write a serving decision memo including uncertainty.","Run the cost calculation from scratch and verify totals."],
+["Pick one failure from the agent traces.","Define one changeable action such as retry versus abstain.","Write the control and treatment in one sentence."],
+["Choose minimum accuracy gain and maximum cost increase.","Set severe-error and latency ceilings.","Record a result that would reject the proposal."],
+["Specify primary outcome, exclusions and paired analysis.","Reserve an independent final split with fresh IDs.","Commit the protocol before searching."],
+["List two prompt variants and two tool settings.","Generate the Cartesian product and remove invalid pairs.","Record configuration IDs and the unchanged baseline."],
+["Estimate worst-case calls and tokens per trial.","Set total trial, time and spend limits.","Simulate the stop condition before launching."],
+["Use itertools.product to enumerate permitted settings.","Keep scoring, permissions and data paths outside the search space.","Test rejection of unknown parameters."],
+["Combine configuration hash, seed and Git commit into a trial ID.","Create a unique key and explicit trial status.","Verify reruns cannot duplicate a completed trial."],
+["Log model and input hashes before execution.","Record actual token count, duration and costs afterward.","Check a saved row contains every required field."],
+["Create SQLite tables for trials and outcomes.","Commit each trial transactionally and interrupt a test run.","Resume and verify each completed ID occurs once."],
+["Run the frozen control on development inputs.","Save baseline accuracy, cost and severe errors.","Verify reproducibility on a small subset."],
+["Estimate remaining budget before each trial.","Inject a failed trial and count consumed resources.","Verify search stops at the configured limit."],
+["Run the bounded grid on development cases only.","Record failed trials alongside successes.","Rank eligible variants by the predefined criterion."],
+["Select the strongest eligible variant or retain the control.","Write its exact settings and hashes.","Disable further tuning before final scoring."],
+["Compare treatments for equal evidence and budgets.","Review the sealed manifest and access policy.","Record manual sign-off before final execution."],
+["Run control and chosen variant on identical fresh cases.","Compute paired outcomes with failures included.","Archive raw outputs before inspecting conclusions."],
+["Create a clean virtual environment from the lockfile.","Run the smallest fixture using documented commands.","Compare versions and output hashes."],
+["Repeat the frozen comparison with a second seed.","Keep task IDs and limits constant.","Save each seed separately."],
+["Plot paired effects and intervals by seed.","Trace cases where the conclusion changes.","Explain instability or report consistent results."],
+["Describe question, data generation, controls and metrics.","Generate labeled figures directly from saved outputs.","Cross-check every reported number against its source."],
+["List threats to validity and tasks outside the scope.","Include null results and failed variants.","Bound the conclusion to evaluated conditions."],
+["Draft abstract, methods, results, discussion and reproduction instructions.","Audit licenses, synthetic provenance and files for private information.","Save a clean report with linked evidence."],
+["Rebuild the project in an empty directory.","Run tests and regenerate figures from recorded data.","Record any manual dependencies and fix missing steps."],
+["Time a five-minute walkthrough of one representative case.","Prepare a twenty-minute defense covering alternatives, uncertainty and risks.","Rehearse and record answers to three hard questions."],
+["Bundle code, report, demo and reproduction log.","Write a final memo choosing adoption, revision or rejection.","Verify all links and tag the reviewed release."],
+["Open Google’s official exam page and follow its current guide link.","Record the current fee, taxes, objectives, exam duration and any version changes.","Write the all-in amount for approval before any booking or charge."],
+["Create six rows for low-code AI, data collaboration, scaling, serving, pipelines and monitoring.","Score familiarity with each using a concrete example.","Assign the weakest topics to the following weeks."],
+["Attempt the official sample questions without notes.","Explain each missed choice in terms of a service or constraint.","Save a baseline score and a review list."],
+["Compare the current guide with older Vertex AI terminology.","Map training, endpoints and model registry to current service names.","Create a reference table with one use case each."],
+["Compare AutoML, custom training and pretrained models for a classification task.","Rank data needs, control, latency and cost.","Defend one choice and explain two rejected options."],
+["Sketch a prototype training job with validation splits.","Specify tuning ranges, parallel workers and early stopping.","Define quality, cost and reproducibility criteria."],
+["Use synthetic subscription events and a prediction cutoff.","Write SQL that excludes future information and splits by time.","Verify no post-cutoff features enter training."],
+["Aggregate usage and payment features per customer.","Pick precision or recall based on the cost of errors.","Test missing values and rare positives."],
+["Write CREATE MODEL for logistic regression and ML.EVALUATE using disjoint data.","Use a covered sandbox or review query logic locally with a synthetic fixture.","Record actual evaluation results or clearly label the SQL walkthrough."],
+["Compare streaming events, distributed transforms and warehouse SQL.","Map each workload to Dataflow, Spark or BigQuery.","Document latency and operational trade-offs."],
+["Draw permissions for analyst, trainer and serving identity.","Document notebook sharing and dataset versions.","Check each role has only necessary access."],
+["Draw ingestion, schema checks, transformation and storage.","Specify retry keys and handling for invalid rows.","Trace one duplicate and one late event through the design."],
+["Draw training, validation, registry and deployment stages.","Define artifact versions, tests and promotion thresholds.","Show how a failed validation blocks release."],
+["Estimate request volume and latency requirements.","Compare endpoint scaling against scheduled batch prediction.","Calculate one example cost and explain the choice."],
+["Route a small fraction of traffic to a new model in a diagram.","Set quality and drift alerts with clear rollback criteria.","Walk through a failure and identify the last good version."],
+["List sensitive features and proxies in a synthetic dataset.","Choose minimization controls and an explanation method.","Document who can access each field."],
+["Prepare a grounded prompt with one missing fact.","Check citation accuracy, unsupported statements and refusals.","Record one safe fallback per failure."],
+["Compare error rates and sample sizes across groups.","Define when to escalate a decision for review.","Write an audit with thresholds, reviewer and remediation."],
+["Rank diagnostic errors by frequency and uncertainty.","Read the corresponding official guide sections.","Explain each weak objective without notes."],
+["Redo missed scenarios with answer choices hidden.","Explain why each alternative fails a constraint.","Update the review list with unresolved gaps."],
+["Set a 120-minute timer for a fresh practice set.","Answer independently under exam conditions.","Use 30 minutes to score by domain and log errors."],
+["Choose a second unused practice set and split it evenly.","Spend 60 minutes on the first half without notes.","Record answers and timing for 15 minutes without checking solutions."],
+["Complete the second half in 60 minutes.","Use 15 minutes to score both halves and assess weak areas.","Confirm readiness, final tax-inclusive cost and explicit approval before scheduling."],
+["Check booking confirmation, ID and test requirements. Use this slot for review if unapproved.","For a confirmed exam, allow 30 minutes to check in and complete the timed assessment.","Record exam attendance or the review outcome. Mark the separate credential only after Google confirms it."]];
 const allowed=new Set([...sessions.map(t=>t.id),'earned']);
 function clean(obj){
   if(!obj||typeof obj!=='object'||Array.isArray(obj))throw Error();
   return Object.fromEntries(Object.entries(obj).filter(([k,v])=>allowed.has(k)&&v===true));
+}
+for(const item of sessions){
+  item.steps=guides[Number(item.id.slice(8))-1];
+  item.steps.forEach((_,i)=>allowed.add(item.id+'-'+i));
+}
+function normalize(progress){
+  for(const item of sessions){
+    if(progress[item.id])item.steps.forEach((_,i)=>progress[item.id+'-'+i]=true);
+    if(item.steps.every((_,i)=>progress[item.id+'-'+i])) progress[item.id]=true;
+  }
+  return progress;
 }
 let done={};
 let previous={};
@@ -166,7 +354,7 @@ try{
   previous=JSON.parse(localStorage.getItem(oldKey)||'{}')||{};
   const saved=JSON.parse(localStorage.getItem(key)||'null');
   if(saved){
-    done=clean(saved.progress);
+    done=normalize(clean(saved.progress));
     previous=saved.previous||{};
   }else if(previous['cert-earned-Google']===true)done.earned=true;
 }catch{el('storage').textContent='Check browser storage and export your progress.'}
@@ -179,7 +367,7 @@ function save(){
 const completed=items=>items.filter(t=>done[t.id]).length;
 
 let selected=sessions.find(t=>!done[t.id])?.lab??0;
-let undoId;
+
 function drawWave(){
   const canvas=el('wave');
   const ctx=canvas.getContext('2d');
@@ -212,25 +400,8 @@ function dashboard(){
     focus.append(node('strong','Up next · '+titles[next.lab]+' · '+next.label.split(' · ')[1]),node('p',next.task));
     const resume=node('button','Open session →');
     resume.onclick=()=>jump(next);
-    const finish=node('button','✓ Mark done');
-    finish.onclick=()=>{
-      undoId=next.id;
-      done[next.id]=true;
-      save();
-      refreshPlan();
-    };
-    actions.append(resume,finish);
+    actions.append(resume);
   }else focus.append(node('p','All 168 sessions complete'));
-  if(undoId&&done[undoId]){
-    const undo=node('button','Undo');
-    undo.onclick=()=>{
-      delete done[undoId];
-      undoId=null;
-      save();
-      refreshPlan();
-    };
-    actions.append(undo);
-  }
   focus.append(actions);
   const cards=el('tracks');
   cards.replaceChildren();
@@ -254,10 +425,6 @@ function dashboard(){
   if(current&&cards.scrollWidth>cards.clientWidth)cards.scrollLeft=current.offsetLeft-cards.offsetLeft;
   el('labs').textContent=labs+' / 6';
 }
-function refreshPlan(){
-  if(!el('credentials').hidden)study();
-  else if(!el('daily').hidden)render();
-}
 function jump(item){
   selected=item.lab;
   el('search').value='';
@@ -265,9 +432,12 @@ function jump(item){
   show(item.lab===6?'credentials':'daily');
   const box=el(item.id);
   box.closest('details').open=true;
-  box.focus({preventScroll:true});
+  const guide=el(item.id+'-guide');
+  guide.hidden=false;
+  guide.previousElementSibling.setAttribute('aria-expanded','true');
+  (guide.querySelector('input:not(:checked)')||box).focus({preventScroll:true});
   document.querySelector('.workspace>div').scrollIntoView({block:'start'});
-  if(box.getBoundingClientRect().bottom>innerHeight)box.scrollIntoView({block:'center'});
+  if(guide.getBoundingClientRect().bottom>innerHeight)box.scrollIntoView({block:'start'});
 }
 function check(item,changed){
   const row=node('label');
@@ -279,15 +449,85 @@ function check(item,changed){
   const copy=node('span');
   copy.append(node('b',item.label),document.createTextNode(item.task));
   row.append(box,copy);
-  box.onchange=()=>{
-    if(box.checked)done[item.id]=true;
-    else delete done[item.id];
-    undoId=null;
+  if(!item.steps){
+    box.onchange=()=>{
+      done.earned=box.checked;
+      row.classList.toggle('done',box.checked);
+      save();
+      changed();
+    };
+    return row;
+  }
+  const wrapper=node('div');
+  const guide=node('div');
+  guide.className='guide';
+  const toggle=node('button');
+  const panel=node('section');
+  panel.id=item.id+'-guide';
+  panel.hidden=true;
+  toggle.setAttribute('aria-controls',panel.id);
+  toggle.setAttribute('aria-expanded','false');
+  toggle.onclick=()=>{
+    panel.hidden=!panel.hidden;
+    toggle.setAttribute('aria-expanded',String(!panel.hidden));
+  };
+  panel.append(node('strong','How to complete this session'),node('p','Check each step after verifying your result. All three checks complete the session automatically. Work outside this page is self-reported.'));
+  const controls=item.steps.map((step,i)=>{
+    const label=node('label');
+    const input=node('input');
+    input.type='checkbox';
+    input.checked=!!done[item.id+'-'+i];
+    input.onchange=sync;
+    label.append(input,node('span',(i+1)+'. '+step));
+    panel.append(label);
+    return input;
+  });
+  if(item.id==='session-1'){
+    panel.append(node('b','Terminal · macOS / Linux'),node('pre',`python3 -m venv .venv
+source .venv/bin/activate`),
+      node('b','Windows · Command Prompt'),node('pre',String.raw`py -m venv .venv
+.venv\Scripts\activate.bat`),
+      node('b','Then on either platform'),node('pre',`python -m pip install numpy pytest
+python -c "import platform; print(platform.python_version())" > python-version.txt
+python -m pip freeze > requirements.txt`),
+      node('b','Save as test_setup.py'),node('pre',`import numpy as np
+
+def test_setup():
+    assert np.arange(3).sum() == 3`),node('pre','python -m pytest -q'));
+  }
+  const reference=node('p');
+  inline(reference,[
+    '[NumPy](https://numpy.org/doc/stable/user/quickstart.html) · [PyTorch](https://pytorch.org/tutorials/beginner/basics/intro.html) · [pytest](https://docs.pytest.org/en/stable/getting-started.html)',
+    '[Model card](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) · [TRL](https://huggingface.co/docs/trl/) · [PEFT](https://huggingface.co/docs/peft/)',
+    '[DuckDB](https://duckdb.org/docs/stable/clients/python/overview) · [Pydantic](https://docs.pydantic.dev/latest/)',
+    '[SciPy bootstrap](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html) · [pytest](https://docs.pytest.org/)',
+    '[Profiler](https://docs.pytorch.org/docs/stable/profiler.html) · [OpenTelemetry](https://opentelemetry.io/docs/languages/python/)',
+    '[SQLite in Python](https://docs.python.org/3/library/sqlite3.html) · [Git](https://git-scm.com/book/en/v2)',
+    '[Google exam guide and samples](https://cloud.google.com/learn/certification/machine-learning-engineer) · [Labs](https://www.skills.google/paths/17)'
+  ][item.lab]);
+  panel.append(reference);
+  function status(){
+    const count=controls.filter(control=>control.checked).length;
+    toggle.textContent='Guide · '+count+'/3 steps';
+    box.checked=count===3;
+    box.indeterminate=count>0&&count<3;
     row.classList.toggle('done',box.checked);
+  }
+  function sync(){
+    status();
+    controls.forEach((control,i)=>done[item.id+'-'+i]=control.checked);
+    done[item.id]=box.checked;
     save();
     changed();
+  }
+  box.onchange=()=>{
+    controls.forEach(control=>control.checked=box.checked);
+    sync();
   };
-  return row;
+  status();
+  guide.append(toggle,panel);
+  wrapper.append(row,guide);
+  return wrapper;
 }
 function render(cert=false){
   const root=el(cert?'googleWeeks':'weeks');
@@ -320,7 +560,7 @@ function render(cert=false){
     box.open=week.number===first?.week||!!query||filter!=='all';
     for(const item of visible)box.append(check(item,()=>{
       refresh();
-      if(filter!=='all')render();
+      if(filter==='open'&&done[item.id]||filter==='done'&&!done[item.id])render();
     }));
     root.append(box);
   }
@@ -373,7 +613,7 @@ el('upload').onchange=async()=>{
     if(input.version===2){
       const progress=clean(input.progress);
       if(!confirm('Restore the saved sessions and certification status from this backup?'))return;
-      done=progress;
+      done=normalize(progress);
       previous=input.previous||{};
     }else{
       if(!input||Array.isArray(input)||typeof input!=='object'||!Object.entries(input).every(([k,v])=>/^(?:[0-9]+|cert-.+)$/.test(k)&&typeof v==='boolean'))throw Error();
@@ -381,7 +621,7 @@ el('upload').onchange=async()=>{
       if(input['cert-earned-Google']===true)done.earned=true;
       alert('Earlier daily marks are archived in your backup. Review and tick equivalent new sessions individually.');
     }
-    undoId=null;
+
     save();
     render();
     if(!el('credentials').hidden)study();
