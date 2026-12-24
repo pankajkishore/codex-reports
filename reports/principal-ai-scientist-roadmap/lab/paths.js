@@ -111,3 +111,20 @@ for(let i=48;i<60;i++){
 sessions[68].steps[2]='Save 24 outcomes. Replay the adaptive arm without memory and compare the eight paired decisions.';
 sessions[71].task='Ship the support assistant, replay traces and workflow decision memo';
 sessions[71].steps[1]='Use the memory ablation and failure traces to justify a fixed or adaptive workflow.';
+// A stale memory is a recovery case. Keep the original invalid-call checks.
+adapt(65,'Recover from stale agent memory and invalid calls',
+ ['Seed a ticket with an old address, then supply a verified correction in the next turn.',
+  'Invalidate the old fact. Ask for clarification when the current record is ambiguous and reject malformed tool requests before dispatch.',
+  'Assert the corrected value, absence of invented answers, stop reasons and call count in pytest.'],
+ ['Stored facts can outlive the evidence that justified them. Track source, user, timestamp and expiry.',
+  'A newer verified correction supersedes an earlier value for the same owner. Conflicting unverified records require clarification.',
+  'Replay once without memory. Check the transcript for stale claims even if the final tool call was valid.'],
+ ['memoryPaper','schema','mock'],83);
+program.skills[64]='memory recover testing';
+program.cases[64]=['Eight cached facts include two expired records and one other, superseded record. How many remain usable?','8-2-1',5,'Exclude expired and superseded records before planning a call.'];
+
+const memoryCase=['Memory recovery','The first address expired at turn two. Turn three contains a verified correction. Only the corrected address can authorize a lookup.','Keep only the latest verified version number','1,2,4','4','Take the maximum verified version, within one owner.'];
+practice[65]=['usable(verified,expired,superseded)','True,False,False','True','True,False,True','False'];
+program.topics.memory.anchor='session-65';
+program.topics.memory.importance='Use this to reject expired or superseded facts before a tool call.';
+program.topics.memory.sessions.push('session-65');

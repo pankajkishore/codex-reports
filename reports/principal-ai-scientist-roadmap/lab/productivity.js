@@ -2,6 +2,10 @@ const strategies=['First principles','Socratic questioning','Derive every step',
 function tutorPanel(c,ground){
  const body=node('div'),area=node('textarea'),mode=choose('Tutor mode',strategies,strategies[0],update);
  area.rows=9;area.setAttribute('aria-label',ground?'NotebookLM prompt':'Tutor prompt');
+ const focus=c.film?c.name:c.qa[0][0];
+ const source=readingLibrary[c.ref][0];
+ const practice=c.film?c.exercise:sessions[c.i].steps[2];
+ if(!c.film)mode.value=['Numerical walkthrough','Debug my understanding','Code review','Challenge assumptions','Numerical walkthrough','Paper discussion','Mock interview'][sessions[c.i].lab];
  function update(){
   const t=sessions.find(t=>t.id===c.id),keys=t?needs(t.id):[];
   const weak=keys.filter(k=>!skillKnown(k)).map(k=>conceptsById[k].name);
@@ -14,7 +18,8 @@ function tutorPanel(c,ground){
    'Study block: '+(studio.minutes||75)+' minutes. Keep this exchange under 10 minutes.',
    'Unchecked prerequisites: '+(weak.join(', ')||'none recorded')+'. Tested skills: '+(scores.join(', ')||'none')+'. Prior mistakes by topic: '+(errors.join(', ')||'none recorded')+'.',
    'Self-rating: '+(labels[mastery[c.id]?.level]||'unrated')+'. Use public or synthetic examples. Ask one question at a time. Wait for my prediction before hints.',
-   ground?'Use only my imported sources, cite passages, flag missing evidence and ask for visual notes.':'Explain the intuition and trade-off. Derive with labeled axes, then ask for an implementation and supply tests. Ask me to defend an edge case.',
+   ground?'Use only my imported sources. Find a passage in '+source+' about '+sections[c.ref]+'. Compare it to the video on '+c.focus+'. Cite both or identify missing evidence. Ask me to apply the evidence to this task. '+practice:
+    'Start by asking me this question. '+focus+' Wait for my answer. Then change one assumption in this example. '+c.example+' Assess whether my answer meets this criterion. '+practice,
    c.url,'https://'+readingLibrary[c.ref][1]
   ].join('\n');
  }
@@ -25,15 +30,15 @@ function tutorPanel(c,ground){
    try{await navigator.clipboard.writeText(area.value);b.textContent='Copied'}
    catch{area.select();b.textContent='Selected · use Ctrl/Cmd+C'}
   }));
- if(ground)body.append(resourceLink('Open NotebookLM','https://notebooklm.google.com/'),node('p','Add the reading and video as sources. If captions omit visual details, describe axes, arrows and transitions.'));
+ if(ground)body.append(resourceLink('Open NotebookLM','https://notebooklm.google.com/'),node('p','Import '+source+' and the linked video. Check which source supports your answer to “'+focus+'”'));
  else body.append(node('p','Paste into your chosen tutor only after review.'));
- const detail=spoiler(ground?'NotebookLM · source study':'AI Tutor · intuition, derivation, Python',body);
+ const detail=spoiler(ground?'NotebookLM · '+sections[c.ref]:'AI Tutor · '+focus,body);
  let edited=false;area.oninput=()=>edited=true;detail.ontoggle=()=>{if(detail.open&&!edited)update()};
  return detail;
 }
 function markdown(){
  const lines=['# Research journal',isoDay()];
- for(const name of ['notes','stars','annotations','journal','memos','actions','evidence','reflection','plans','scores','labChecks','predictions','history']){
+ for(const name of ['notes','stars','annotations','journal','memos','actions','evidence','reflection','plans','placement','scores','labChecks','predictions','history']){
   lines.push('','## '+name);
   for(const [key,value] of Object.entries(studio[name]||{})){
    if(value)lines.push('','### '+key,'',typeof value==='string'?value:JSON.stringify(value,null,2));

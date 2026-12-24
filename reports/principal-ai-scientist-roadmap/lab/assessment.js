@@ -73,6 +73,8 @@ function recommendations(){
  return list.sort((a,b)=>(studio.scores?.[a]?.due||'') .localeCompare(studio.scores?.[b]?.due||''));
 }
 function diagnosticPage(){
+ const next=nextTask();
+ if(next)view.append(node('h2','Placement · '+next.task),placement(next));
  const out=node('div');
  let set=recommendations();
  function run(n){

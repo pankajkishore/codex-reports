@@ -20,6 +20,7 @@ function needs(id){
   return [...keys];
 }
 function levelText(k){
+  if(studio.override?.[k]==='skip')return 'Skipped';
   return studio.scores?.[k]?.level?levels[studio.scores[k].level]+' · tested':declarations.has(k)?'Familiar · self-report':covered(k)?'Covered in session':'Unchecked';
 }
 function readiness(id){
@@ -35,8 +36,8 @@ function readiness(id){
     const checks=node('div');
     for(const k of keys){
       const t=conceptsById[k],box=node('div');
-      box.append(node('p',t.diagnostic),node('p',t.criteria));
-      if(bank[k])quiz(k,box);
+      skillDiagnostic(k,box);
+      box.append(spoiler('Full exercise',node('p',t.criteria)));
       const skipped=studio.override?.[k]==='skip';
       box.append(button(skipped?'Undo skip':'Skip · already familiar',()=>{
         patch('override',k,skipped?'auto':'skip');update();
@@ -69,7 +70,7 @@ function frame(title){
   }else{
     graphDialog.showModal();
   }
-  const close=button(detours.length?'Back one step':'Return to lesson',backStep);
+  const close=button(detours.length?'Back one step':activeLesson?'Return to lesson':'Close',backStep);
   graphDialog.replaceChildren(close,node('h2',title));
   graphDialog.scrollTop=0;
   close.focus({preventScroll:true});
@@ -84,9 +85,11 @@ function backStep(){
 }
 graphDialog.onclose=()=>document.querySelectorAll('.entry-skills').forEach(x=>x.refreshSkills());
 graphDialog.oncancel=e=>{e.preventDefault();backStep()};
+function exampleTitle(t){return sessions[+t.anchor.slice(8)-1].task}
 function conceptPage(k){
   const t=conceptsById[k], box=frame(t.name);
-  box.append(node('p',t.domain+' · '+t.kind+' · '+t.minutes+' min · '+t.proficiency),
+  box.append(node('p',resourceSummary(k)),primaryLink(k),node('p',t.primary.section),
+    node('p',t.domain+' · '+t.kind+' · '+t.proficiency),
     node('p',t.definition+'. '+t.importance));
   function links(label,keys){
     if(!keys.length)return;
@@ -95,6 +98,9 @@ function conceptPage(k){
     box.append(row);
   }
   if(t.root)box.append(node('b','Root · no prior topic'));
+  const jump=link('Practice in session '+t.anchor.slice(8)+' · '+exampleTitle(t),t.anchor);
+  jump.onclick=()=>{detours.length=0;graphDialog.close()};
+  box.append(jump);
   links('Required',t.required);
   links('Helpful',t.recommended);
   const quick=node('div');
@@ -115,7 +121,7 @@ function conceptPage(k){
       if(revision.has(k))revision.delete(k);else revision.add(k);
       persistSkills();e.currentTarget.textContent=revision.has(k)?'Remove from revision':'Queue for revision';
     }));
-  if(bank[k])quiz(k,box);
+  skillDiagnostic(k,box);
   links('Unlocks',t.unlocks);
   links('Related',t.related);
 }
@@ -139,7 +145,10 @@ function graphList(keys=program.order){
     for(const k of visible){
       const row=node('div'),t=conceptsById[k];
       row.className='edge';
-      if(tree)for(const p of t.required)row.append(conceptLink(p),' → ');
+      if(tree&&t.required.length){
+        t.required.forEach((p,i)=>{if(i)row.append(' + ');row.append(conceptLink(p))});
+        row.append(' → ');
+      }
       const dest=conceptLink(k);
       dest.className='destination';
       row.append(dest,' '+levelText(k));
@@ -148,7 +157,7 @@ function graphList(keys=program.order){
   }
   search.oninput=domain.onchange=filter.onchange=refresh;
   const scale=n=>{zoom=Math.min(1.6,Math.max(.85,zoom+n));results.style.fontSize=zoom+'rem'};
-  box.append(search,domain,filter,button('Zoom in',()=>scale(.15)),button('Zoom out',()=>scale(-.15)),
+  box.append(node('p','Read left to right. Each skill before the arrow supports the target. Use Unchecked to find gaps, then open a skill for a diagnostic or add it to Revision.'),search,domain,filter,button('Zoom in',()=>scale(.15)),button('Zoom out',()=>scale(-.15)),
     button('List view',e=>{tree=!tree;persistSkills();e.currentTarget.textContent=tree?'List view':'Graph view';refresh()}),results);
   refresh();
 }
@@ -168,5 +177,6 @@ function primaryReading(k){
     const prior=program.sources[a.previousUrl];
     row.append(spoiler('Previous reference',resourceLink(prior.title,a.previousUrl)));
   }
+  for(const url of t.otherReadings||[])if(url!==a.previousUrl&&url!==extra&&program.sources[url])row.append(spoiler('Earlier reference',resourceLink(program.sources[url].title,url)));
   return row;
 }

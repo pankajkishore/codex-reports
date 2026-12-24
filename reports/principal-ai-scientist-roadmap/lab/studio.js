@@ -26,11 +26,10 @@ function persist(){
 function put(k,v){studio[k]=v;persist()}
 function patch(k,id,v){put(k,{...studio[k],[id]:v})}
 function idx(t){return sessions.indexOf(t)}
-function nextTask(){return sessions.find(t=>!complete(t))}
 function firstStep(t){return t.steps.find((_,i)=>!done[t.id+'-'+i])||t.steps[2]}
 function weekly(t){return sessions.filter(x=>x.week===t.week)}
 function present(t){
- const r=row(link(t.task,t.id),node('span',complete(t)?'Complete':t.label));
+ const r=row(link(t.task,t.id),node('span',complete(t)?'Complete':placed(t)?'Skipped · diagnostic':t.label));
  const p=node('progress');p.max=3;p.value=complete(t)?3:t.steps.filter((_,i)=>done[t.id+'-'+i]).length;
  p.setAttribute('aria-label',t.task);r.append(p);return r;
 }
@@ -68,7 +67,7 @@ function partOfPage(cls,...children){
  const box=node('div');box.className=cls;box.append(...children);return box;
 }
 function today(){
- const t=nextTask(),x=sessions.find(s=>s.id===studio.resume&&!complete(s))||t;
+ const x=nextTask();
  const mode=studio.minutes||75;
  const modes=partOfPage('modes',node('span','Study time'));
  modes.setAttribute('role','group');modes.setAttribute('aria-label','Study time');
@@ -79,7 +78,7 @@ function today(){
  const day=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
  const heading=view.querySelector('h1');
  view.append(partOfPage('headline',partOfPage('date',heading,day),modes));
- if(!x){view.append(node('h2','All sessions complete'),link('Review your work','revision'));return}
+ if(!x){view.append(node('h2',sessions.some(placed)?'Study queue clear · review skipped sessions in Roadmap':'All sessions complete'),link('Review your work','revision'));return}
  const tasks=weekly(x),limit=Math.min(mode,tasks[2]===x?150:75);
  const missing=needs(x.id).filter(k=>!skillKnown(k));
  const date=new Date(program.base[x.week-1].start+'T12:00:00Z');
@@ -98,7 +97,7 @@ function today(){
   partOfPage('meta',icon('foundations'),node('strong',titles[x.lab]),'·',icon('clock'),limit+' min'),
   node('h2',x.task),node('p',firstStep(x)),partOfPage('launch',action,toggle),details);
  const art=node('img');art.alt='';art.src='lab/layers.png';art.className='art';card.append(art);
- view.append(card);
+ view.append(card,placement(x));
  const week=partOfPage('sheet week',partOfPage('sheetTitle',node('h2','This week'),node('span','Week '+x.week+' · '+completed(tasks)+'/3 complete')));
  week.append(partOfPage('weekLine labels',node('b','Session'),node('span','Date'),node('span','Time')));
  for(const item of tasks){
@@ -106,11 +105,11 @@ function today(){
   const state=complete(item)?'finished':item===x?'current':'upcoming';
   a.className='weekLine '+state;
   const mark=node('i');if(state!=='upcoming')mark.append(icon(state==='finished'?'check':'play'));
-  a.append(mark,node('strong',item.task),node('span',date.replace(/ \d{4}$/,'')),node('span',time));
+  a.append(mark,node('strong',(placed(item)?'Skipped · ':'')+item.task),node('span',date.replace(/ \d{4}$/,'')),node('span',time));
   a.setAttribute('aria-label',state+' · '+item.task+' · '+item.label);
   week.append(a);
  }
- if(t&&t!==x)week.append(row(link('Next in sequence · '+t.task,t.id)));
+
  const due=recallQueue().due.length+dueSkills().length;
  const skills=button('Prerequisites',()=>graphList(missing.length?missing:needs(x.id)));
  const checklist=partOfPage('sheet checklist',node('h2','Study checklist'),
@@ -139,7 +138,7 @@ function roadmap(){
   for(const [name,group] of groups){
    const tasks=group.filter(t=>filter==='All'||complete(t)===(filter==='Completed'));
    if(!tasks.length&&group.length)continue;
-   const left=group.reduce((a,x)=>a+(complete(x)?0:parseInt(x.label.split(' · ')[1])),0);
+   const left=group.reduce((a,x)=>a+(complete(x)||placed(x)?0:parseInt(x.label.split(' · ')[1])),0);
    const inner=node('div'),section=spoiler(name,inner);
    const duration=[Math.floor(left/60)+'h',left%60+'m'].filter(x=>parseInt(x)).join(' ');
    const summary=section.querySelector('summary');
@@ -170,7 +169,7 @@ function lesson(t){
  const course=check(t,()=>{}),panel=course.querySelector('section');
  panel.hidden=false;
  course.querySelector('[aria-controls]').setAttribute('aria-expanded','true');
- view.append(bar,course);
+ view.append(bar,placement(t),course);
  for(const [label,selector] of [['Start','.entry-skills'],['Example','.worked'],['Practice','.concept'],['Recall','.lesson:last-of-type']]){
   const target=label==='Recall'?[...panel.querySelectorAll('.lesson')].pop():panel.querySelector(selector);
   if(target)bar.append(button(label,()=>{
@@ -186,16 +185,38 @@ function lesson(t){
   practice.scrollIntoView({block:'start'});
  }));
 }
+function wordMatch(text,query){
+ // Prefix matches keep DPOTrainer, while excluding "endpoint".
+ const value=String(text).toLowerCase();
+ for(let i=value.indexOf(query);i>=0&&query;i=value.indexOf(query,i+1)){
+  if(i===0||!/[\p{L}\p{N}]/u.test(value[i-1]))return true;
+ }
+ return false;
+}
 function searchAll(){
  activeLesson=null;shell.classList.remove('focus');crumb.textContent='Search';view.dataset.page='search';const query=find.value.trim().toLowerCase();view.replaceChildren(node('h1','Search results'));
- const results=[];
- function add(text,element){if(String(text).toLowerCase().includes(query))results.push(element)}
- for(const [key,name] of Object.entries(names))add(name,link(name,key));
- sessions.forEach((t,i)=>add([t.task,t.steps,lessonPlan[i][2],program.cases[i],studio.notes?.[t.id],t.id,titles[t.lab]],link(t.task,t.id)));
- for(const [k,t] of Object.entries(conceptsById))add(JSON.stringify(t),conceptLink(k));
- for(const k of Object.keys(data))add(data[k],link(k,'legacy/'+k));
+ const matches=new Map();
+ function add(text,element,kind='Notes'){
+  const label=element.textContent.toLowerCase();
+  const content=String(text).toLowerCase();
+  const rank=label===query?0:label.startsWith(query)?1:wordMatch(label,query)?2:wordMatch(content,query)?3:4;
+  if(rank===4||!query)return;
+  const key=element.hash||kind+label;
+  if(!matches.has(key)||matches.get(key).rank>rank)matches.set(key,{element,kind,rank});
+ }
+ for(const [key,name] of Object.entries(names))add(name,link(name,key),'Page');
+ sessions.forEach((t,i)=>{
+  const id=t.id;
+  add([id,videoLibrary[lessonPlan[i][0]][1],t.steps.join(' '),lessonPlan[i][2].join(' '),transferCards[i][0]].join(' '),link(t.task,id),'Session '+(i+1));
+  if(studio.notes?.[id])add(studio.notes[id],link(t.task,id),'My notes');
+ });
+ for(const [k,t] of Object.entries(conceptsById))add([k,t.definition,t.outcome].join(' '),conceptLink(k),'Concept');
  for(const f of searchProviders)f(add);
- view.append(node('p',results.length+' matches'),...results.map(x=>row(x)));
+ const results=[...matches.values()].sort((a,b)=>a.rank-b.rank);
+ view.append(node('p',results.length+' matches'),...results.map(x=>row(node('span',x.kind),x.element)));
+ const extended=partOfPage('moreResults');
+ for(const [k,doc] of Object.entries(data))if(wordMatch(doc,query))extended.append(row(link(k,'legacy/'+k)));
+ if(extended.childElementCount)view.append(spoiler('Also in reference documents',extended));
 }
 // Filter the existing controls in place so an open exercise keeps its inputs.
 function catalog(items,category,render,noun){
@@ -219,7 +240,7 @@ function catalog(items,category,render,noun){
    const allowed=filter.value===all||filter.value===subject;
    for(const entry of entries){
     const title=entry.querySelector('summary')||entry;
-    entry.hidden=!allowed||!(subject+' '+title.textContent).toLowerCase().includes(q);
+    entry.hidden=!allowed||(q&&!wordMatch(subject+' '+title.textContent,q));
     if(!entry.hidden)matches++;
    }
    list.hidden=entries.every(e=>e.hidden);
@@ -234,9 +255,7 @@ function browseTopics(keys){
   const t=conceptsById[k],entry=conceptLink(k);
   entry.append(node('span',t.definition),icon('arrow'));
   entry.setAttribute('aria-label',t.name);
-  const a=t.primary;
-  return partOfPage('resourceRow',entry,node('span',a.minutes+' min · Difficulty '+t.difficulty+'/5 · Free reading'+(k==='google'?' · Paid exam':'')),
-    resourceLink('Primary · '+program.sources[a.url].title+' ↗',a.url));
+  return partOfPage('resourceRow',entry,node('span',resourceSummary(k)),primaryLink(k));
  },'concepts');
 }
 function library(keys){
@@ -245,12 +264,21 @@ function library(keys){
 route('today','Today',today);
 route('roadmap','Roadmap',roadmap);
 route('graph','Knowledge Graph',()=>{
- view.append(button('Open graph',()=>graphList()));
+ const t=nextTask();
+ view.append(node('p','Start with your next session or search for a concept. Read each arrow from prerequisite to target. Open the first unfamiliar prerequisite, take its check, then follow Unlocks back toward your goal.'));
+ if(t){
+  const path=needs(t.id),open=path.filter(k=>!skillKnown(k));
+  const card=partOfPage('reviewCard',node('h2','Your next path'),link(t.task,t.id),
+    node('p',open.length+' unchecked out of '+path.length+' entry skills.'));
+  if(open.length)card.append(button('Start with '+conceptsById[open[0]].name,()=>conceptPage(open[0])));
+  card.append(button('Show this session’s prerequisites',()=>graphList(path)));
+  view.append(card);
+ }
+ view.append(node('h2','Explore by subject'),button('Open graph',()=>graphList()));
  for(const domain of new Set(program.order.map(k=>conceptsById[k].domain))){
   const keys=program.order.filter(k=>conceptsById[k].domain===domain);
   view.append(row(button(domain,()=>graphList(keys)),node('span',keys.length+' concepts')));
  }
- graphList();
 });
 route('foundations','Foundations',()=>{view.append(link('Seven original foundation films','legacy/foundations'));browseTopics(program.order.filter(k=>conceptsById[k].difficulty<=2))});
 route('library','Concept Library',()=>browseTopics(program.order));
@@ -369,7 +397,7 @@ function start(){
  paint();
 }
 let activeLesson=null;
-function remember(){if(activeLesson&&!graphDialog.open){put('resume',activeLesson);patch('offsets',activeLesson,scrollY)}}
+function remember(){if(activeLesson&&!graphDialog.open){patch('offsets',activeLesson,scrollY)}}
 let scrollTimer;
 addEventListener('scroll',()=>{clearTimeout(scrollTimer);if(activeLesson)scrollTimer=setTimeout(remember,200)});
 addEventListener('pagehide',remember);
@@ -399,7 +427,7 @@ function paint(){
  });
  updateTheme();
  view.append(node('h1',t?t.task:key==='concept'?'Concept Library':names[key]||'Today'));
- if(t){lesson(t);put('resume',key)}
+ if(t)lesson(t);
  else if(key==='concept'&&conceptsById[sub]){library([sub]);conceptPage(sub)}
  else (Object.hasOwn(routes,key)?routes[key]:today)();
  const offset=t?studio.offsets?.[t.id]||0:0;

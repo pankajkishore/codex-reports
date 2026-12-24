@@ -33,11 +33,31 @@ def check(url):
         return 'MANUAL',status
     return 'FAIL',status+' '+title
 
+def normalized(title):
+    return ' '.join(re.findall(r'\w+',html.unescape(title).removesuffix(' - YouTube').casefold()))
+
+def assignments(videos):
+    manifest=json.loads((root/'watch-audit.json').read_text())
+    source=(root/'watch.js').read_text()
+    choices=json.JSONDecoder().raw_decode(source.split('const watchChoices = ')[1])[0]
+    slots=json.loads(source.split('const watchSlots = ')[1].split(';')[0].replace(',\n]',']'))
+    videos.update(choices)
+    actual=[videos[str(slot)][0] for slot in slots]
+    films=page.split("const films='")[1].split("'")[0].split()
+    if len(slots)!=168 or actual!=manifest['assignments'] or films!=manifest['films']:
+        raise ValueError('Unreviewed session or foundation video assignment')
+    if set(manifest['titles'])!=set(films+ [v[0] for v in videos.values()]):
+        raise ValueError('Missing or obsolete audited video title')
+    for slot,(vid,label,*_) in videos.items():
+        if normalized(label)!=normalized(manifest['titles'][vid]):
+            raise ValueError('Video label differs from reviewed title for slot '+slot)
+    return manifest['titles']
+
 def audit():
     videos=data('videoLibrary')
     plan=data('lessonPlan')
     assert len(plan)==168 and all(videos[str(row[0])] for row in plan)
-    ids={v[0] for v in videos.values()} | set(page.split("const films='")[1].split("'")[0].split())
+    ids=assignments(videos)
     urls={'https://www.youtube.com/watch?v='+v for v in ids}
     readings=data('readingLibrary')
     urls.update('https://'+readings[k][1] for row in plan[144:] for k in row[1])
@@ -48,7 +68,12 @@ def audit():
     failures=[]
     with concurrent.futures.ThreadPoolExecutor(6) as pool:
         for url,(result,title) in zip(sorted(urls),pool.map(check,sorted(urls))):
-            print(result,url,title[:120],flush=True)
+            if 'youtube.com/watch?' in url and result=='OK':
+                expected=ids[url.split('watch?v=')[1]]
+                if normalized(title)!=normalized(expected):
+                    result='FAIL'
+                    title='Expected '+expected+' / got '+title
+            print(result,url,title,flush=True)
             if result=='MANUAL':
                 print('::warning::Verify manually: '+url)
             if result=='FAIL':

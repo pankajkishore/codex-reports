@@ -63,7 +63,7 @@ What prevents a planner from cycling forever?|Require a decreasing call or time 
 Where should a result cap be enforced?|Validate the request before dispatch and bound the response in the tool.
 Can a planner change tools after a timeout?|Only within the allowed transitions and remaining shared budget.
 How does an empty result differ from a timeout?|An empty successful lookup is evidence. A timeout leaves the result unknown.
-How do you prove an invalid call had no side effect?|Assert the handler was never invoked using a spy.
+A verified address correction conflicts with memory. What prevents a stale tool call?|Invalidate the old record before planning. Reject ambiguous inputs and verify with a spy that no stale request reached the handler.
 Which trace fields make a retry reproducible?|Record ordered inputs, tool versions, observations, elapsed time and stop reasons.
 Why share a call cap across methods?|Extra attempts could explain a gain attributed to planning.
 How can identical case IDs conceal different inputs?|Compare canonical request and tool snapshot digests too.
@@ -171,3 +171,9 @@ function recallPair(i){
  const [q,formula,value,reason]=program.cases[i];
  return [transferCards[i],[q,formula+' = '+value+'. '+reason]];
 }
+
+const memoryQuestions=[
+ ['Can a fresh timestamp prove ownership?','No. Verify scope and owner before checking recency.'],
+ ['Two trusted sources disagree and neither supersedes the other. What now?','Ask for clarification without dispatching the action.'],
+ ['How do you isolate a memory regression?','Replay the same turns with memory disabled and compare the first differing action.']
+];

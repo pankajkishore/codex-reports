@@ -75,4 +75,4 @@ routes.paper=()=>{
  view.replaceChildren(link('All papers','papers'),node('h1',papers[i][1]),paperCard(papers[i],i));
 };
 extras.push(t=>papers.filter(p=>p[3]===t.lab+1||p[4]===idx(t)+1).forEach(p=>view.append(row(link(p[1],'paper/'+p[0])))));
-searchProviders.push(add=>papers.forEach(p=>add(p.join(' '),link(p[1],'paper/'+p[0]))));
+searchProviders.push(add=>papers.forEach(p=>add([p[0],p[2],p[5]].join(' '),link(p[1],'paper/'+p[0]),'Paper')));

@@ -237,3 +237,11 @@ body:has(#studio:not([hidden])) dialog .edge button{font-size:inherit}
 #studio .resourceRow{padding-bottom:16px;border-top:1px solid var(--line);overflow-wrap:anywhere}
 #studio .resourceRow>span,#studio .resourceRow>a{display:block;font-size:14px;line-height:1.7}
 #studio .resourceRow>span{color:var(--soft)}
+#studio .placement:not(:empty){margin:14px 0;padding:14px 18px;border:1px solid var(--line);background:var(--paper);border-radius:14px}
+#studio .placementForm{display:grid;gap:12px;min-width:0}
+#studio .placementForm select,#studio .placementForm input{min-width:0;width:100%;max-width:100%}
+#studio .placementForm button{justify-self:start}
+#studio .placement summary{color:var(--purple);font-weight:600;cursor:pointer}
+#studio .placementOptions label{display:flex;gap:10px;align-items:flex-start;padding:10px;line-height:1.45;cursor:pointer}
+#studio .placementOptions input[type=radio]{width:auto;flex:none;margin-top:4px;accent-color:var(--purple)}
+#studio .placementOptions label:has(:checked){background:var(--bg);border-radius:10px}

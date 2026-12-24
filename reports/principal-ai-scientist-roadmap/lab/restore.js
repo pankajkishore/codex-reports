@@ -5,8 +5,11 @@ function validatedStudio(value){
  for(const k of ['declared','queue','history']){
   if(k in value&&(!Array.isArray(value[k])||!value[k].every(x=>typeof x==='string')))throw Error('Invalid list');
  }
- for(const k of ['notes','annotations','plans','reflection','actions','memos','journal','stars','offsets','override','scores','evidence','labChecks','predictions']){
+ for(const k of ['notes','annotations','plans','reflection','actions','memos','journal','stars','offsets','override','scores','evidence','labChecks','predictions','placement']){
   if(k in value&&!object(value[k]))throw Error('Invalid collection');
+ }
+ for(const [id,v] of Object.entries(value.placement||{})){
+  if(!/^session-[1-9]\d*$/.test(id)||+id.slice(8)>168||typeof v!=='boolean')throw Error('Invalid placement');
  }
  for(const r of Object.values(value.scores||{}))if(!object(r)||!Number.isInteger(r.level)||r.level<0||r.level>6||!Number.isInteger(r.errors))throw Error('Invalid assessment');
  for(const k of ['notes','annotations','plans','reflection','actions','memos','journal']){
