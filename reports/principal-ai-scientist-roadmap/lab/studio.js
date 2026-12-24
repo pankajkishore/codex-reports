@@ -111,7 +111,7 @@ function today(){
   week.append(a);
  }
  if(t&&t!==x)week.append(row(link('Next in sequence · '+t.task,t.id)));
- const due=Object.values(mastery).filter(m=>m.stage<3&&dueDate(m)<=isoDay()).length+dueSkills().length;
+ const due=recallQueue().due.length+dueSkills().length;
  const skills=button('Prerequisites',()=>graphList(missing.length?missing:needs(x.id)));
  const checklist=partOfPage('sheet checklist',node('h2','Study checklist'),
   partOfPage('checkItem',icon('foundations'),skills,node('span',missing.length?missing.length+' unchecked skills':'All entry skills checked')),
@@ -234,7 +234,9 @@ function browseTopics(keys){
   const t=conceptsById[k],entry=conceptLink(k);
   entry.append(node('span',t.definition),icon('arrow'));
   entry.setAttribute('aria-label',t.name);
-  return entry;
+  const a=t.primary;
+  return partOfPage('resourceRow',entry,node('span',a.minutes+' min · Difficulty '+t.difficulty+'/5 · Free reading'+(k==='google'?' · Paid exam':'')),
+    resourceLink('Primary · '+program.sources[a.url].title+' ↗',a.url));
  },'concepts');
 }
 function library(keys){
@@ -253,7 +255,42 @@ route('graph','Knowledge Graph',()=>{
 route('foundations','Foundations',()=>{view.append(link('Seven original foundation films','legacy/foundations'));browseTopics(program.order.filter(k=>conceptsById[k].difficulty<=2))});
 route('library','Concept Library',()=>browseTopics(program.order));
 route('projects','Projects',()=>{for(const [i,name] of titles.entries())view.append(row(link(name,'session-'+(i*24+1)),link(i===6?'Certification':'Release criteria',i===6?'legacy/credentials':'legacy/projects')))});
-route('revision','Revision',()=>{view.append(link('Original spaced reviews','legacy/insights'));library([...revision])});
+function recallQueue(){
+ const ids=new Set([...sessions.filter(complete).map(t=>t.id),...Object.keys(mastery)]);
+ const due=[],later=[];
+ for(const id of ids){
+  const r=mastery[id];
+  if(r?.stage===3)continue;
+  if(!r||dueDate(r)<=isoDay())due.push(id);
+  else later.push([dueDate(r),id]);
+ }
+ return {due,later:later.sort()};
+}
+function reviewCards(box){
+ const {due,later}=recallQueue();
+ box.replaceChildren(node('h2','Session recall · '+due.length+' due'),
+  node('p','Completed sessions start here immediately. Recall again after one day, one week and one month.'));
+ for(const id of due.slice(0,6)){
+  const c=profile(id),prior=mastery[id],stage=prior?.stage??-1;
+  const [q,a]=c.qa[stage+1];
+  function rate(ok){
+   mastery[id]={level:ok?Math.max(2,prior?.level||0):1,day:isoDay(),stage:ok?stage+1:0};
+   save();reviewCards(box);
+  }
+  box.append(partOfPage('reviewCard',link((c.film?'Film':'Week '+sessions[c.i].week)+' · '+c.topic,c.film?'legacy/foundations':id),
+    node('p',q),spoiler('Check answer',partOfPage('answer',node('p',a),
+     button('Again tomorrow',()=>rate(false)),button('Recalled',()=>rate(true))))));
+ }
+ if(!due.length)box.append(node('p',later.length?'Caught up for today.':'Complete a session to start a review cycle.'));
+ if(later.length)box.append(spoiler('Upcoming · '+later.length,partOfPage('schedule',...later.map(([day,id])=>node('p',day+' · '+profile(id).topic)))));
+}
+function refreshEvidence(){
+ for(const box of document.querySelectorAll('.evidence'))box.updateResult?.();
+ for(const area of view.querySelectorAll('.entry-skills'))if(!area.querySelector('details[open]'))area.refreshSkills();
+ const box=view.querySelector('.sessionReviews');
+ if(box&&!box.querySelector('details[open]'))reviewCards(box);
+}
+route('revision','Revision',()=>{const box=partOfPage('sessionReviews');reviewCards(box);view.append(box);view.append(link('Original spaced reviews','legacy/insights'));library([...revision])});
 route('notes','Notes and Bookmarks',()=>{for(const t of sessions)if(studio.notes?.[t.id]||studio.stars?.[t.id])view.append(row(link(t.task,t.id),node('p',studio.notes?.[t.id])));if(view.children.length===1)view.append(node('p','Bookmark a lesson or write a note to collect it here.'))});
 route('settings','Settings',()=>view.append(row(button('Toggle theme',()=>themeSwitch.click()),link('Backup, restore and GitHub checks','legacy/daily'))));
 const mobile=matchMedia('(max-width: 820px)');
@@ -370,3 +407,13 @@ function paint(){
  if(t)activeLesson=t.id;
  if(!graphDialog.open)view.focus({preventScroll:true});
 }
+
+extras.push(t=>{
+ const h=historicalLabs[idx(t)];
+ if(!h)return;
+ const box=partOfPage('archive',node('h3',h.task),videoLink(h.lesson[0]));
+ h.steps.forEach((step,i)=>box.append(node('p',step),node('p',h.lesson[2][i]),reading(h.lesson[1][i])));
+ for(const line of [h.method,h.weekly,h.example,...h.checks,h.prior?.flat()||[]])box.append(node('p',line.join(' · ')));
+ if(h.drill)box.append(starter(idx(t)+1,h.drill),node('p',h.drill.slice(5).join(' · ')));
+ view.append(spoiler('Optional analytics example · original session',box));
+});

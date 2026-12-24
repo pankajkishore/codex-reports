@@ -1,0 +1,19 @@
+name: Roadmap resource checks
+on:
+  push:
+    paths: ['reports/principal-ai-scientist-roadmap/**', '.github/workflows/roadmap-links.yml']
+  pull_request:
+    paths: ['reports/principal-ai-scientist-roadmap/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node reports/principal-ai-scientist-roadmap/lab/test-study.cjs
+      - run: python3 reports/principal-ai-scientist-roadmap/lab/check_links.py

@@ -23,7 +23,15 @@ function assessResult(old,ok,confidence,transfer,day){
   errors:(old?.errors||0)+Number(!ok),action:!ok?(confidence>2?'refresh':'learn'):!transfer?'practice':confidence<2?'refresh':streak>=3?'deepen':'skip'};
 }
 function checkNumeric(value,expected){return String(value).trim()!==''&&Number.isFinite(Number(value))&&Math.abs(Number(value)-expected)<=1e-6}
-function skillKnown(k){return studio.scores?.[k]?.level>=2||declarations.has(k)}
+function covered(k){
+ return sessions.some(t=>complete(t)&&(conceptsById[k].anchor===t.id||program.skills[idx(t)].split(' ').includes(k)));
+}
+function skillKnown(k){
+ const mode=studio.override?.[k];
+ if(mode==='skip')return true;
+ if(['refresh','learn','practice'].includes(mode))return false;
+ return declarations.has(k)||(studio.scores?.[k]?studio.scores[k].level>=2:covered(k));
+}
 function recoverWeeks(n){return Array.from({length:Math.min(60,Math.max(0,Math.floor(n)))},(_,i)=>'Week +'+(i+1)+' · 15 review + 60 study + 60 practice + 150 project + 15 buffer = 300 min')}
 function quiz(k,box){
  const q=bank[k],previous=studio.scores?.[k],second=!!previous?.first;

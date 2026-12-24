@@ -82,7 +82,7 @@ searchProviders.push(add=>{
 const revisionPage=routes.revision;
 routes.revision=()=>{
  revisionPage();
- view.append(node('h2','Review summary'),node('p',dueSkills().length+' due · '+revision.size+' queued · '+Object.values(studio.scores||{}).reduce((s,r)=>s+r.errors,0)+' prior misses'));
+ view.append(node('h2','Skill diagnostics'),node('p',dueSkills().length+' due · '+revision.size+' queued · '+Object.values(studio.scores||{}).reduce((s,r)=>s+r.errors,0)+' prior misses'));
  for(const k of revision){
   const t=conceptsById[k];
   view.append(spoiler('Flashcard · '+t.name,node('p',t.definition+'. '+t.outcome)));

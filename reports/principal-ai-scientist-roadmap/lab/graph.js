@@ -20,15 +20,35 @@ function needs(id){
   return [...keys];
 }
 function levelText(k){
-  return studio.scores?.[k]?.level?levels[studio.scores[k].level]+' · tested':declarations.has(k)?'Familiar · self-report':'Unchecked';
+  return studio.scores?.[k]?.level?levels[studio.scores[k].level]+' · tested':declarations.has(k)?'Familiar · self-report':covered(k)?'Covered in session':'Unchecked';
 }
 function readiness(id){
   const area=node('div');
   const update=()=>{
-    const keys=needs(id), missing=keys.filter(k=>!skillKnown(k));
-    area.replaceChildren(node('strong',missing.length+' of '+keys.length+' skills unchecked'));
+    const keys=needs(id);
+    const counter=node('strong');
+    const recount=()=>counter.textContent=keys.filter(k=>!skillKnown(k)).length+' of '+keys.length+' skills unchecked';
+    recount();
+    area.replaceChildren(counter);
     for(const k of program.edges[id].filter(k=>conceptsById[k]))area.append(conceptLink(k));
     area.append(button('Check prerequisite chain',()=>graphList(keys)));
+    const checks=node('div');
+    for(const k of keys){
+      const t=conceptsById[k],box=node('div');
+      box.append(node('p',t.diagnostic),node('p',t.criteria));
+      if(bank[k])quiz(k,box);
+      const skipped=studio.override?.[k]==='skip';
+      box.append(button(skipped?'Undo skip':'Skip · already familiar',()=>{
+        patch('override',k,skipped?'auto':'skip');update();
+      }));
+      const item=spoiler(t.name+' · '+(skipped?'Skipped':levelText(k)),box);
+      box.addEventListener('click',()=>{
+        recount();
+        item.querySelector('summary').textContent=t.name+' · '+(skipped?'Skipped':levelText(k));
+      });
+      checks.append(item);
+    }
+    area.append(spoiler('Diagnose or skip prerequisites · '+keys.filter(covered).length+' covered by completed sessions',checks));
     const list=node('div');
     const direct=program.edges[id].filter(k=>conceptsById[k]);
     const applications=program.order.filter(k=>conceptsById[k].anchor===id&&conceptsById[k].primary.practice);

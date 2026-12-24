@@ -211,11 +211,11 @@
 .catalogBar span{font-size:14px;color:var(--soft);margin-left:auto}
 #studio .catalogGroup{background:var(--paper);border-radius:15px;border:1px solid var(--line);padding:0 22px;margin-bottom:18px;box-shadow:var(--shadow)}
 #studio .catalogGroup h2{font-size:19px;margin:18px 0}
-#studio .catalogGroup>button,#studio .catalogGroup>details{border:0;border-radius:0;border-top:1px solid var(--line);width:100%;padding:0}
-#studio .catalogGroup>button{display:grid;align-items:center;grid-template-columns:1fr 2fr 20px;gap:15px;padding:16px 0;text-align:left;font-weight:620;font-size:15px}
-#studio .catalogGroup>button span{font-weight:400;color:var(--soft);font-size:14px}
-#studio .catalogGroup>button svg{color:var(--purple)}
-#studio .catalogGroup>button:hover{background:var(--bg)}
+#studio .catalogGroup .resourceRow>button,#studio .catalogGroup>details{border:0;border-radius:0;border-top:1px solid var(--line);width:100%;padding:0}
+#studio .catalogGroup .resourceRow>button{display:grid;align-items:center;grid-template-columns:1fr 2fr 20px;gap:15px;padding:16px 0;text-align:left;font-weight:620;font-size:15px}
+#studio .catalogGroup .resourceRow>button span{font-weight:400;color:var(--soft);font-size:14px}
+#studio .catalogGroup .resourceRow>button svg{color:var(--purple)}
+#studio .catalogGroup .resourceRow>button:hover{background:var(--bg)}
 #studio .catalogGroup button,#studio .catalogGroup input{margin:3px 4px 3px 0}
 #studio #view[data-page=papers]>.line,#studio #view[data-page=projects]>.line{border:1px solid var(--line);background:var(--paper);padding:16px 20px;border-radius:12px;margin:10px 0;justify-content:space-between}
 #studio #view[data-page=papers]>.line a{flex:1 1 380px}
@@ -224,7 +224,16 @@
 body:has(#studio:not([hidden])) dialog .edge button{font-size:inherit}
 @media(max-width:700px){
  #studio .catalogGroup{padding-inline:15px}
- #studio .catalogGroup>button{grid-template-columns:1fr 20px;gap:4px}
- #studio .catalogGroup>button span{grid-row:2}
- #studio .catalogGroup>button svg{grid-column:2;grid-row:1/3}
+ #studio .catalogGroup .resourceRow>button{grid-template-columns:1fr 20px;gap:4px}
+ #studio .catalogGroup .resourceRow>button span{grid-row:2}
+ #studio .catalogGroup .resourceRow>button svg{grid-column:2;grid-row:1/3}
 }
+.evidence{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;overflow-wrap:anywhere}
+.evidence details,.evidence span{flex-basis:100%}
+.evidence span{font-size:13px}
+#studio .reviewCard{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin:14px 0;padding:20px}
+#studio .reviewCard button{margin-right:8px}
+
+#studio .resourceRow{padding-bottom:16px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#studio .resourceRow>span,#studio .resourceRow>a{display:block;font-size:14px;line-height:1.7}
+#studio .resourceRow>span{color:var(--soft)}
