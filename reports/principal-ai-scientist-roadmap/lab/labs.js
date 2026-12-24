@@ -34,8 +34,20 @@ function toolWidget(tool){
   node('p','Prediction · tolerance 0.0001'),guess,reveal,button('Reset',()=>{data.value=example;guess.value='';revealed=false;render()}),result,feedback);
  render();return spoiler(name,root);
 }
-route('labs','Interactive Labs',()=>view.append(...toolsList.map(toolWidget)));
+route('labs','Interactive Labs',()=>{
+ function category(tool){
+  const i=toolsList.indexOf(tool);
+  if(i<7)return 'Foundations';
+  if(i<12)return 'Transformers';
+  if(i<17)return 'Training and systems';
+  return 'Applications and research';
+ }
+ catalog(toolsList,category,toolWidget,'simulations');
+});
 extras.push(t=>{
  const relevant=toolsList.filter(x=>x[1]===idx(t)+1);
- if(relevant.length)view.prepend(node('strong','Practice with a simulation'),...relevant.map(toolWidget));
+ if(relevant.length){
+  const simulations=partOfPage('simulations',node('h2','Practice with a simulation'),...relevant.map(toolWidget));
+  view.querySelector('.worked').after(simulations);
+ }
 });
