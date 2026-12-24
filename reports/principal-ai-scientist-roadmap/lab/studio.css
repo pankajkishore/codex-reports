@@ -1,0 +1,63 @@
+[hidden]{display:none!important}
+#studio{display:grid;grid-template-columns:245px minmax(0,1fr);background:var(--paper);min-height:100vh;color:var(--ink);font:16px/1.55 system-ui;overflow-wrap:anywhere}
+#studio.night{--paper:#171625;--ink:#eeeafa;--soft:#ccc6df;--bg:#211e32;--line:#49445a;--tint:#302454;--purple:#c7b5ff;color-scheme:dark}
+#rail{position:sticky;top:0;max-height:100vh;overflow:auto;padding:24px 14px;background:var(--bg);border-right:1px solid var(--line)}
+#rail>*{display:block;padding:9px 13px}
+#rail strong{font:bold 23px Georgia;padding-bottom:0}
+#rail small{padding-top:2px;margin-bottom:18px}
+#studio a{color:var(--purple);text-decoration:none;font-weight:600}
+#rail a{color:inherit;border-radius:8px;font-size:15px}
+#rail a.here,#rail a:hover,#studio button[aria-pressed=true]{background:var(--tint);color:var(--purple)}
+#stage{width:min(1100px,100%);margin:0 auto;padding:12px clamp(14px,3vw,48px) 80px;min-width:0}
+#studio :is(h1,h2,h3){font-family:Georgia,serif;letter-spacing:-.02em;color:inherit;max-width:none;line-height:1.16;margin:22px 0 14px}
+#studio h1{font-size:clamp(29px,4vw,43px)}
+#studio h2{font-size:27px}
+#studio .line{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+#studio .line>span{color:var(--soft);font-size:14px}
+#studio .line>progress{margin-left:auto;width:110px}
+#studio :is(input:not([type=checkbox]),textarea,select,button){font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;max-width:100%;min-width:0}
+#studio input[type=search]{flex:1;background:var(--bg)}
+#studio :is(label,textarea){display:block;margin:12px 0}
+#studio textarea{width:100%;min-height:95px}
+#studio .hero{margin:24px 0;padding:8px 24px 24px;border:1px solid #ad95ef;border-radius:12px;background:var(--bg)}
+#studio .hero a{display:inline-block;border-radius:8px;padding:11px 22px;background:#5924c6;color:white}
+#studio :is(details,.guide,.guide section,.lesson,.concept,.task,.worked,pre){background:var(--paper);color:inherit;border-color:var(--line);min-width:0;max-width:100%;scroll-margin-top:150px}
+#studio :is(pre,code){white-space:pre-wrap;overflow-wrap:anywhere}
+#studio summary{padding:12px 0;color:var(--purple)}
+#studio .sticky{position:sticky;top:0;z-index:4;background:var(--paper);font-size:14px}
+#studio.focus,#studio.menu{grid-template-columns:minmax(0,1fr)}
+#studio.focus #rail,#studio.menu #rail{display:none}
+@media(max-width:800px){
+#studio{grid-template-columns:minmax(0,1fr)}
+#rail{display:none;position:static}
+#studio.menu #rail{display:block}
+#studio .sticky{position:static}
+#studio .hero{padding:4px 15px 16px}
+#studio .guide{margin:0}
+}
+#studio .line button[aria-pressed=true]{background:var(--tint);border-color:var(--purple);color:var(--purple)}
+#rail strong{font-size:20px}
+#studio.night :is(p,small,summary,a,b,strong,label,.notice,.guide span,.guide textarea){color:var(--ink)}
+#studio.night .notice{background:var(--bg)}
+#studio.night .hero a{color:white}
+@media(max-width:600px){#studio .hero{font-size:14px}#studio .hero h2{font-size:22px}#studio .line{gap:6px}#studio .line button{font-size:14px;padding:8px}#studio h1{margin:12px 0}#stage{padding-top:0}}
+#studio label>input:not([type=checkbox]){display:block;width:100%;margin-top:6px}
+#studio #view:focus{outline:none}
+dialog>button:first-child{position:sticky;top:0;z-index:1;background:var(--paper);box-shadow:0 0 0 2px var(--line)}
+#studio .line>label{flex:1 1 120px}
+#studio .line>label>input{width:100%}
+#studio .line a:focus-visible,#studio button:focus-visible{outline-color:var(--purple)}
+.guide input:not([type=checkbox]){width:12em;height:auto;max-width:100%}
+#studio .guide{font-size:16px;margin:0}
+#studio .guide label,#studio label.task{display:flex}
+#studio .guide pre{background:var(--bg)}
+#studio .worked input{margin:4px 8px 4px 0}
+#view>.sticky{margin-bottom:16px}
+#studio .guide .entry-skills{scroll-margin-top:150px}
+#studio :is(input,textarea,select):focus-visible{outline-color:var(--purple)}
+#studio.night~dialog{--ink:#eeeafa;--paper:#171625;--line:#49445a;--purple:#c7b5ff;--tint:#302454;color-scheme:dark}
+#studio.night~dialog a{color:var(--purple)}
+#studio .line>progress{accent-color:var(--purple)}
+#studio .hero details{background:transparent;margin-top:8px}
+#studio .hero .line a{background:none;color:var(--purple);padding:0}
+#studio .hero .line{border:none}
